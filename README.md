@@ -115,6 +115,40 @@ and `scholarly`. Gameplay tags describe groups such as `army`, `trade`,
 `religious`, `technology`, `coercion`, `raid`, `war`, and `deterrence`; the
 catalog's `TAGS` constant is the complete allowed vocabulary.
 
+## Publish to itch.io
+
+`.github/workflows/publish-itch.yml` tests and exports the game on every push to
+`master`, then publishes the web build to
+https://thisisnozaku.itch.io/civilization-autobattler using the
+`thisisnozaku/civilization-autobattler:html5` Butler channel. It can also be run
+manually from **Actions**, selecting `master`; other branches cannot publish.
+
+One-time setup:
+
+1. Add a repository **Actions secret** named `BUTLER_API_KEY` containing an
+   itch.io API key authorized to upload to this project. Never commit the key.
+2. In the itch.io project's edit page, select **HTML** as the project kind and,
+   after the first upload, mark the HTML5 upload **This file will be played in
+   the browser**. Save the page and choose the desired visibility.
+
+The workflow pins Godot 4.4.1, its matching export templates, and Butler, and
+verifies download checksums. When updating these versions, update their
+checksums too. The non-threaded `Web` preset avoids requiring cross-origin
+isolation headers in an itch.io iframe and explicitly includes JSON content.
+Build output is ignored by Git. To export locally after installing Godot's
+matching export templates:
+
+```sh
+mkdir -p build/web
+godot --headless --path . --editor --import --quit
+godot --headless --path . --export-release Web build/web/index.html
+python3 -m http.server 8000 --directory build/web
+```
+
+Open `http://localhost:8000` in a WebGL 2-capable browser; don't open the HTML
+directly as a file. Publishing requires the secret and access to the itch.io
+project; a local export does not.
+
 ## Persistence and limitations
 
 Saves and player-generated ghosts live under Godot's **user data directory**
