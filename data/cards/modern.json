@@ -1,0 +1,669 @@
+[
+  {
+    "id": "modern.conscription",
+    "name": "Conscription",
+    "rarity": "common",
+    "era": 3,
+    "category": "institution",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "militarist": 1,
+      "popular": 1,
+      "centralized": 1
+    },
+    "tags": [
+      "army",
+      "citizen",
+      "conditional"
+    ],
+    "description": "Spend 4 military every 8s: deal 7 military damage. Below 50 military life, gain 3 military resources.",
+    "abilities": [
+      {
+        "id": "conscript",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "military": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 7,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "military",
+            "amount": 3,
+            "scalable": true,
+            "conditions": [
+              {
+                "type": "life_below",
+                "dimension": "military",
+                "amount": 50
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.aircraft_carriers",
+    "name": "Aircraft Carriers",
+    "rarity": "uncommon",
+    "era": 3,
+    "category": "technology",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "militarist": 1,
+      "commercial": 1,
+      "centralized": 1
+    },
+    "tags": [
+      "naval",
+      "threat",
+      "conditional"
+    ],
+    "description": "Spend 5 military every 10s: deal 7 military damage and apply 2 threat; a trade card enables 3 economic damage.",
+    "abilities": [
+      {
+        "id": "project_power",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "military": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 7,
+            "scalable": true
+          },
+          {
+            "op": "add_status",
+            "target": "self",
+            "status": "threat",
+            "amount": 2,
+            "scalable": false
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true,
+            "conditions": [
+              {
+                "type": "has_tag",
+                "target": "self",
+                "tag": "trade"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.gunboat_diplomacy",
+    "name": "Gunboat Diplomacy",
+    "rarity": "common",
+    "era": 3,
+    "category": "value",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "militarist": 1,
+      "commercial": 1
+    },
+    "tags": [
+      "naval",
+      "threat",
+      "coercion"
+    ],
+    "description": "Spend 3 military and 3 own threat every 9s: deal 6 diplomatic damage and steal 3 economic resources.",
+    "abilities": [
+      {
+        "id": "ultimatum",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "military": 3
+        },
+        "status_cost": {
+          "threat": 3
+        },
+        "status_cost_target": "self",
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "diplomatic",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "steal_resource",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.heavy_industry",
+    "name": "Heavy Industry",
+    "rarity": "common",
+    "era": 3,
+    "category": "technology",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "commercial": 1,
+      "centralized": 1
+    },
+    "tags": [
+      "industry",
+      "production",
+      "generation"
+    ],
+    "description": "Spend 4 economic every 10s: gain 4 military resources and boost economic generation by 0.3 per second for 10s.",
+    "abilities": [
+      {
+        "id": "manufacture",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "economic": 4
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "military",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "modify_generation",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 0.3,
+            "duration_ticks": 100,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.financial_markets",
+    "name": "Financial Markets",
+    "rarity": "common",
+    "era": 3,
+    "category": "institution",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "commercial": 2,
+      "republican": 1
+    },
+    "tags": [
+      "commerce",
+      "dependency",
+      "trade"
+    ],
+    "description": "Spend 3 economic every 9s: gain 5 economic resources. Every third economic activation applies 1 dependency.",
+    "abilities": [
+      {
+        "id": "finance",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "economic": 3
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 5,
+            "scalable": true
+          }
+        ]
+      },
+      {
+        "id": "leverage",
+        "trigger": "event_count",
+        "event_tag": "economic_activation",
+        "every": 3,
+        "cost": {},
+        "effects": [
+          {
+            "op": "add_status",
+            "target": "enemy",
+            "status": "dependency",
+            "amount": 1,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.automation",
+    "name": "Automation",
+    "rarity": "uncommon",
+    "era": 3,
+    "category": "technology",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "scholarly": 1,
+      "centralized": 1
+    },
+    "tags": [
+      "industry",
+      "science",
+      "generation"
+    ],
+    "description": "Spend 4 economic every 10s: gain 5 economic resources. At battle start highest-cost card activates 10% faster.",
+    "abilities": [
+      {
+        "id": "automate",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "economic": 4
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 5,
+            "scalable": true
+          }
+        ]
+      },
+      {
+        "id": "optimize",
+        "trigger": "battle_start",
+        "cost": {},
+        "effects": [
+          {
+            "op": "modify_cooldown",
+            "target": "self",
+            "selector": "highest_cost_card",
+            "factor": 0.9,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.parliament",
+    "name": "Parliament",
+    "rarity": "common",
+    "era": 3,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "republican": 2,
+      "popular": 1
+    },
+    "tags": [
+      "citizen",
+      "law",
+      "defense"
+    ],
+    "description": "Spend 3 diplomatic every 8s: restore 4 diplomatic life and remove 1 unrest. Once below 40 diplomatic life, shield 6 military life.",
+    "abilities": [
+      {
+        "id": "legislate",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "diplomatic": 3
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "remove_status",
+            "target": "self",
+            "status": "unrest",
+            "amount": 1,
+            "scalable": false
+          }
+        ]
+      },
+      {
+        "id": "emergency_session",
+        "trigger": "life_threshold",
+        "dimension": "diplomatic",
+        "threshold": 40,
+        "once": true,
+        "cost": {},
+        "effects": [
+          {
+            "op": "shield",
+            "target": "self",
+            "dimension": "military",
+            "amount": 6,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.international_organizations",
+    "name": "International Organizations",
+    "rarity": "uncommon",
+    "era": 3,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "confederal": 2,
+      "republican": 1
+    },
+    "tags": [
+      "diplomacy",
+      "defense",
+      "isolation"
+    ],
+    "description": "Spend 4 diplomatic every 10s: restore 4 economic life and remove 2 isolation; with an ally, shield 3 cultural life.",
+    "abilities": [
+      {
+        "id": "cooperate",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "diplomatic": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "remove_status",
+            "target": "self",
+            "status": "isolation",
+            "amount": 2,
+            "scalable": false
+          },
+          {
+            "op": "shield",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 3,
+            "scalable": true,
+            "conditions": [
+              {
+                "type": "ally_count_at_least",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.military_alliances",
+    "name": "Military Alliances",
+    "rarity": "common",
+    "era": 3,
+    "category": "ally",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "confederal": 1,
+      "militarist": 1
+    },
+    "tags": [
+      "ally",
+      "defense",
+      "upkeep"
+    ],
+    "description": "Spend 3 diplomatic every 9s: gain 3 military resources and shield 4 military life. Diplomatic upkeep 2.",
+    "upkeep": 2,
+    "upkeep_dimension": "diplomatic",
+    "abilities": [
+      {
+        "id": "collective_defense",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "diplomatic": 3
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "military",
+            "amount": 3,
+            "scalable": true
+          },
+          {
+            "op": "shield",
+            "target": "self",
+            "dimension": "military",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.universal_suffrage",
+    "name": "Universal Suffrage",
+    "rarity": "common",
+    "era": 3,
+    "category": "value",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "popular": 2,
+      "republican": 1
+    },
+    "tags": [
+      "citizen",
+      "law",
+      "healing"
+    ],
+    "description": "Spend 3 cultural every 9s: restore 4 diplomatic life and remove 1 unrest. A citizen card enables gaining 2 cultural resources.",
+    "abilities": [
+      {
+        "id": "enfranchise",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "cultural": 3
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "remove_status",
+            "target": "self",
+            "status": "unrest",
+            "amount": 1,
+            "scalable": false
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 2,
+            "scalable": true,
+            "conditions": [
+              {
+                "type": "has_tag",
+                "target": "self",
+                "tag": "citizen"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.broadcasting",
+    "name": "Broadcasting",
+    "rarity": "common",
+    "era": 3,
+    "category": "technology",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "popular": 1,
+      "commercial": 1
+    },
+    "tags": [
+      "art",
+      "unrest",
+      "dependency"
+    ],
+    "description": "Spend 4 cultural every 9s: deal 5 cultural damage and apply 1 unrest; consume 2 enemy dependency for 3 diplomatic damage.",
+    "abilities": [
+      {
+        "id": "broadcast",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "cultural": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 5,
+            "scalable": true
+          },
+          {
+            "op": "add_status",
+            "target": "enemy",
+            "status": "unrest",
+            "amount": 1,
+            "scalable": false
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "diplomatic",
+            "amount": 3,
+            "scalable": true,
+            "status_cost": {
+              "dependency": 2
+            },
+            "status_cost_target": "enemy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.research_universities",
+    "name": "Research Universities",
+    "rarity": "rare",
+    "era": 3,
+    "category": "institution",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "scholarly": 2,
+      "republican": 1
+    },
+    "tags": [
+      "science",
+      "education",
+      "generation"
+    ],
+    "description": "Spend 3 cultural every 10s: gain 2 cultural and 2 economic resources. At battle start the highest-cost card activates 10% faster.",
+    "abilities": [
+      {
+        "id": "research",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "cultural": 3
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 2,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      },
+      {
+        "id": "innovation",
+        "trigger": "battle_start",
+        "cost": {},
+        "effects": [
+          {
+            "op": "modify_cooldown",
+            "target": "self",
+            "selector": "highest_cost_card",
+            "factor": 0.9,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  }
+]

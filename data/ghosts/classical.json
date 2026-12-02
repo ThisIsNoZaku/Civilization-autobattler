@@ -1,0 +1,254 @@
+[
+  {
+    "schema_version": 1,
+    "content_version": "0.1",
+    "ghost_id": "classical.citizen_legions",
+    "era_index": 0,
+    "display_name": "The Citizen Legions",
+    "government_id": "military_republic",
+    "initial_modifiers": {},
+    "seed_metadata": {
+      "seed": 101,
+      "archetype": "military_pressure"
+    },
+    "active_cards": [
+      {
+        "definition_id": "classical.legion",
+        "instance_id": 1,
+        "level": 1,
+        "slot_index": 0
+      },
+      {
+        "definition_id": "classical.legion",
+        "instance_id": 2,
+        "level": 1,
+        "slot_index": 1
+      },
+      {
+        "definition_id": "classical.horse_archers",
+        "instance_id": 3,
+        "level": 1,
+        "slot_index": 2
+      },
+      {
+        "definition_id": "classical.display_of_force",
+        "instance_id": 4,
+        "level": 1,
+        "slot_index": 3
+      },
+      {
+        "definition_id": "classical.military_roads",
+        "instance_id": 5,
+        "level": 1,
+        "slot_index": 4
+      },
+      {
+        "definition_id": "classical.river_valley",
+        "instance_id": 6,
+        "level": 1,
+        "slot_index": 5
+      },
+      {
+        "definition_id": "classical.academy",
+        "instance_id": 7,
+        "level": 1,
+        "slot_index": 6
+      },
+      {
+        "definition_id": "classical.deterrent_fleet",
+        "instance_id": 8,
+        "level": 1,
+        "slot_index": 7
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "content_version": "0.1",
+    "ghost_id": "classical.river_kingdom",
+    "era_index": 0,
+    "display_name": "The River Kingdom",
+    "government_id": "administrative_monarchy",
+    "initial_modifiers": {},
+    "seed_metadata": {
+      "seed": 102,
+      "archetype": "royal_defense"
+    },
+    "active_cards": [
+      {
+        "definition_id": "classical.divine_kingship",
+        "instance_id": 1,
+        "level": 1,
+        "slot_index": 0
+      },
+      {
+        "definition_id": "classical.royal_granaries",
+        "instance_id": 2,
+        "level": 1,
+        "slot_index": 1
+      },
+      {
+        "definition_id": "classical.royal_roads",
+        "instance_id": 3,
+        "level": 1,
+        "slot_index": 2
+      },
+      {
+        "definition_id": "classical.client_states",
+        "instance_id": 4,
+        "level": 1,
+        "slot_index": 3
+      },
+      {
+        "definition_id": "classical.imperial_tolerance",
+        "instance_id": 5,
+        "level": 1,
+        "slot_index": 4
+      },
+      {
+        "definition_id": "classical.river_valley",
+        "instance_id": 6,
+        "level": 1,
+        "slot_index": 5
+      },
+      {
+        "definition_id": "classical.fortified_city",
+        "instance_id": 7,
+        "level": 1,
+        "slot_index": 6
+      },
+      {
+        "definition_id": "classical.foreign_customs",
+        "instance_id": 8,
+        "level": 1,
+        "slot_index": 7
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "content_version": "0.1",
+    "ghost_id": "classical.sacred_city",
+    "era_index": 0,
+    "display_name": "The Sacred City",
+    "government_id": "sacred_monarchy",
+    "initial_modifiers": {},
+    "seed_metadata": {
+      "seed": 103,
+      "archetype": "religious_scholarship"
+    },
+    "active_cards": [
+      {
+        "definition_id": "classical.priesthood",
+        "instance_id": 1,
+        "level": 1,
+        "slot_index": 0
+      },
+      {
+        "definition_id": "classical.priesthood",
+        "instance_id": 2,
+        "level": 1,
+        "slot_index": 1
+      },
+      {
+        "definition_id": "classical.temple_complex",
+        "instance_id": 3,
+        "level": 1,
+        "slot_index": 2
+      },
+      {
+        "definition_id": "classical.divine_kingship",
+        "instance_id": 4,
+        "level": 1,
+        "slot_index": 3
+      },
+      {
+        "definition_id": "classical.academy",
+        "instance_id": 5,
+        "level": 1,
+        "slot_index": 4
+      },
+      {
+        "definition_id": "classical.philosophy",
+        "instance_id": 6,
+        "level": 1,
+        "slot_index": 5
+      },
+      {
+        "definition_id": "classical.grain_storage",
+        "instance_id": 7,
+        "level": 1,
+        "slot_index": 6
+      },
+      {
+        "definition_id": "classical.river_valley",
+        "instance_id": 8,
+        "level": 1,
+        "slot_index": 7
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "content_version": "0.1",
+    "ghost_id": "classical.free_cities",
+    "era_index": 0,
+    "display_name": "The Free Cities",
+    "government_id": "warrior_confederation",
+    "initial_modifiers": {},
+    "seed_metadata": {
+      "seed": 104,
+      "archetype": "allied_trade"
+    },
+    "active_cards": [
+      {
+        "definition_id": "classical.clan_alliances",
+        "instance_id": 1,
+        "level": 1,
+        "slot_index": 0
+      },
+      {
+        "definition_id": "classical.defensive_pact",
+        "instance_id": 2,
+        "level": 1,
+        "slot_index": 1
+      },
+      {
+        "definition_id": "classical.city_state_ally",
+        "instance_id": 3,
+        "level": 1,
+        "slot_index": 2
+      },
+      {
+        "definition_id": "classical.merchant_ally",
+        "instance_id": 4,
+        "level": 1,
+        "slot_index": 3
+      },
+      {
+        "definition_id": "classical.merchant_fleet",
+        "instance_id": 5,
+        "level": 1,
+        "slot_index": 4
+      },
+      {
+        "definition_id": "classical.natural_harbor",
+        "instance_id": 6,
+        "level": 1,
+        "slot_index": 5
+      },
+      {
+        "definition_id": "classical.imperial_tolerance",
+        "instance_id": 7,
+        "level": 1,
+        "slot_index": 6
+      },
+      {
+        "definition_id": "classical.diplomatic_mission",
+        "instance_id": 8,
+        "level": 1,
+        "slot_index": 7
+      }
+    ]
+  }
+]
