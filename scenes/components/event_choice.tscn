@@ -1,0 +1,6 @@
+[gd_scene format=3]
+[node name="EventChoice" type="Button"]
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 80)
+autowrap_mode = 2
+alignment = 0

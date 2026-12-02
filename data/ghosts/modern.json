@@ -1,0 +1,350 @@
+[
+  {
+    "schema_version": 1,
+    "content_version": "0.1",
+    "ghost_id": "modern.peoples_mandate",
+    "era_index": 3,
+    "display_name": "The People's Mandate",
+    "government_id": "parliamentary_democracy",
+    "initial_modifiers": {},
+    "seed_metadata": {
+      "seed": 401,
+      "archetype": "popular_civic"
+    },
+    "active_cards": [
+      {
+        "definition_id": "modern.universal_suffrage",
+        "instance_id": 1,
+        "level": 1,
+        "slot_index": 0
+      },
+      {
+        "definition_id": "modern.parliament",
+        "instance_id": 2,
+        "level": 1,
+        "slot_index": 1
+      },
+      {
+        "definition_id": "modern.conscription",
+        "instance_id": 3,
+        "level": 1,
+        "slot_index": 2
+      },
+      {
+        "definition_id": "classical.public_debate",
+        "instance_id": 4,
+        "level": 1,
+        "slot_index": 3
+      },
+      {
+        "definition_id": "classical.civic_duty",
+        "instance_id": 5,
+        "level": 1,
+        "slot_index": 4
+      },
+      {
+        "definition_id": "classical.citizen_assembly",
+        "instance_id": 6,
+        "level": 1,
+        "slot_index": 5
+      },
+      {
+        "definition_id": "modern.broadcasting",
+        "instance_id": 7,
+        "level": 1,
+        "slot_index": 6
+      },
+      {
+        "definition_id": "modern.research_universities",
+        "instance_id": 8,
+        "level": 1,
+        "slot_index": 7
+      },
+      {
+        "definition_id": "modern.financial_markets",
+        "instance_id": 9,
+        "level": 1,
+        "slot_index": 8
+      },
+      {
+        "definition_id": "classical.river_valley",
+        "instance_id": 10,
+        "level": 1,
+        "slot_index": 9
+      },
+      {
+        "definition_id": "classical.academy",
+        "instance_id": 11,
+        "level": 1,
+        "slot_index": 10
+      },
+      {
+        "definition_id": "classical.theater",
+        "instance_id": 12,
+        "level": 1,
+        "slot_index": 11
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "content_version": "0.1",
+    "ghost_id": "modern.steel_empire",
+    "era_index": 3,
+    "display_name": "The Steel Empire",
+    "government_id": "military_autocracy",
+    "initial_modifiers": {},
+    "seed_metadata": {
+      "seed": 402,
+      "archetype": "industrial_mobilization"
+    },
+    "active_cards": [
+      {
+        "definition_id": "modern.conscription",
+        "instance_id": 1,
+        "level": 1,
+        "slot_index": 0
+      },
+      {
+        "definition_id": "modern.aircraft_carriers",
+        "instance_id": 2,
+        "level": 1,
+        "slot_index": 1
+      },
+      {
+        "definition_id": "modern.heavy_industry",
+        "instance_id": 3,
+        "level": 1,
+        "slot_index": 2
+      },
+      {
+        "definition_id": "modern.automation",
+        "instance_id": 4,
+        "level": 1,
+        "slot_index": 3
+      },
+      {
+        "definition_id": "renaissance.standing_army",
+        "instance_id": 5,
+        "level": 1,
+        "slot_index": 4
+      },
+      {
+        "definition_id": "classical.fortified_city",
+        "instance_id": 6,
+        "level": 2,
+        "slot_index": 5
+      },
+      {
+        "definition_id": "classical.civil_administration",
+        "instance_id": 7,
+        "level": 1,
+        "slot_index": 6
+      },
+      {
+        "definition_id": "classical.irrigation",
+        "instance_id": 8,
+        "level": 1,
+        "slot_index": 7
+      },
+      {
+        "definition_id": "renaissance.royal_bureaucracy",
+        "instance_id": 9,
+        "level": 1,
+        "slot_index": 8
+      },
+      {
+        "definition_id": "classical.river_valley",
+        "instance_id": 10,
+        "level": 1,
+        "slot_index": 9
+      },
+      {
+        "definition_id": "classical.legion",
+        "instance_id": 11,
+        "level": 1,
+        "slot_index": 10
+      },
+      {
+        "definition_id": "renaissance.gunpowder_artillery",
+        "instance_id": 12,
+        "level": 1,
+        "slot_index": 11
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "content_version": "0.1",
+    "ghost_id": "modern.global_exchange",
+    "era_index": 3,
+    "display_name": "The Global Exchange",
+    "government_id": "corporate_oligarchy",
+    "initial_modifiers": {},
+    "seed_metadata": {
+      "seed": 403,
+      "archetype": "financial_dependency"
+    },
+    "active_cards": [
+      {
+        "definition_id": "modern.financial_markets",
+        "instance_id": 1,
+        "level": 1,
+        "slot_index": 0
+      },
+      {
+        "definition_id": "renaissance.stock_exchange",
+        "instance_id": 2,
+        "level": 1,
+        "slot_index": 1
+      },
+      {
+        "definition_id": "renaissance.chartered_companies",
+        "instance_id": 3,
+        "level": 1,
+        "slot_index": 2
+      },
+      {
+        "definition_id": "renaissance.maritime_insurance",
+        "instance_id": 4,
+        "level": 1,
+        "slot_index": 3
+      },
+      {
+        "definition_id": "medieval.merchant_guilds",
+        "instance_id": 5,
+        "level": 1,
+        "slot_index": 4
+      },
+      {
+        "definition_id": "medieval.banking_houses",
+        "instance_id": 6,
+        "level": 1,
+        "slot_index": 5
+      },
+      {
+        "definition_id": "classical.merchant_fleet",
+        "instance_id": 7,
+        "level": 1,
+        "slot_index": 6
+      },
+      {
+        "definition_id": "classical.coinage",
+        "instance_id": 8,
+        "level": 1,
+        "slot_index": 7
+      },
+      {
+        "definition_id": "classical.philosophy",
+        "instance_id": 9,
+        "level": 1,
+        "slot_index": 8
+      },
+      {
+        "definition_id": "classical.citizen_assembly",
+        "instance_id": 10,
+        "level": 1,
+        "slot_index": 9
+      },
+      {
+        "definition_id": "modern.heavy_industry",
+        "instance_id": 11,
+        "level": 1,
+        "slot_index": 10
+      },
+      {
+        "definition_id": "modern.broadcasting",
+        "instance_id": 12,
+        "level": 1,
+        "slot_index": 11
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "content_version": "0.1",
+    "ghost_id": "modern.scholars_concord",
+    "era_index": 3,
+    "display_name": "The Scholars' Concord",
+    "government_id": "technocratic_republic",
+    "initial_modifiers": {},
+    "seed_metadata": {
+      "seed": 404,
+      "archetype": "faith_and_research"
+    },
+    "active_cards": [
+      {
+        "definition_id": "modern.research_universities",
+        "instance_id": 1,
+        "level": 1,
+        "slot_index": 0
+      },
+      {
+        "definition_id": "medieval.house_of_wisdom",
+        "instance_id": 2,
+        "level": 1,
+        "slot_index": 1
+      },
+      {
+        "definition_id": "medieval.monasteries",
+        "instance_id": 3,
+        "level": 1,
+        "slot_index": 2
+      },
+      {
+        "definition_id": "medieval.sacred_law",
+        "instance_id": 4,
+        "level": 1,
+        "slot_index": 3
+      },
+      {
+        "definition_id": "classical.priesthood",
+        "instance_id": 5,
+        "level": 1,
+        "slot_index": 4
+      },
+      {
+        "definition_id": "classical.temple_complex",
+        "instance_id": 6,
+        "level": 1,
+        "slot_index": 5
+      },
+      {
+        "definition_id": "renaissance.religious_reform",
+        "instance_id": 7,
+        "level": 1,
+        "slot_index": 6
+      },
+      {
+        "definition_id": "renaissance.scientific_academies",
+        "instance_id": 8,
+        "level": 1,
+        "slot_index": 7
+      },
+      {
+        "definition_id": "classical.river_valley",
+        "instance_id": 9,
+        "level": 1,
+        "slot_index": 8
+      },
+      {
+        "definition_id": "classical.grain_storage",
+        "instance_id": 10,
+        "level": 1,
+        "slot_index": 9
+      },
+      {
+        "definition_id": "modern.international_organizations",
+        "instance_id": 11,
+        "level": 1,
+        "slot_index": 10
+      },
+      {
+        "definition_id": "modern.military_alliances",
+        "instance_id": 12,
+        "level": 1,
+        "slot_index": 11
+      }
+    ]
+  }
+]

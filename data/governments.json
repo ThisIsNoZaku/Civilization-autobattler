@@ -1,0 +1,459 @@
+[
+  {
+    "id": "council",
+    "name": "Council",
+    "min_era": 0,
+    "max_era": 3,
+    "required_traits": {},
+    "weights": {},
+    "priority": 0,
+    "incompatible_traits": [],
+    "description": "Every 15s, gain 2 of the lowest resource.",
+    "abilities": [
+      {
+        "id": "common_counsel",
+        "trigger": "timer",
+        "cooldown_ticks": 150,
+        "cost": {},
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "lowest",
+            "amount": 2,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "military_republic",
+    "name": "Military Republic",
+    "min_era": 0,
+    "max_era": 3,
+    "required_traits": {
+      "republican": 4,
+      "militarist": 3
+    },
+    "weights": {
+      "republican": 2,
+      "militarist": 3
+    },
+    "priority": 3,
+    "incompatible_traits": [],
+    "description": "Each third army activation gains 2 military resources and 1 own threat.",
+    "abilities": [
+      {
+        "id": "citizen_soldiers",
+        "trigger": "event_count",
+        "event_tag": "army",
+        "every": 3,
+        "cost": {},
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "military",
+            "amount": 2,
+            "scalable": false
+          },
+          {
+            "op": "add_status",
+            "target": "self",
+            "status": "threat",
+            "amount": 1,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "merchant_republic",
+    "name": "Merchant Republic",
+    "min_era": 0,
+    "max_era": 3,
+    "required_traits": {
+      "republican": 4,
+      "commercial": 3
+    },
+    "weights": {
+      "republican": 2,
+      "commercial": 3
+    },
+    "priority": 3,
+    "incompatible_traits": [],
+    "description": "Each trade activation accelerates another economic or diplomatic card by one second.",
+    "abilities": [
+      {
+        "id": "commercial_network",
+        "trigger": "event_count",
+        "event_tag": "trade",
+        "every": 1,
+        "cost": {},
+        "effects": [
+          {
+            "op": "modify_cooldown",
+            "target": "self",
+            "selector": "tagged_card",
+            "dimensions": [
+              "economic",
+              "diplomatic"
+            ],
+            "amount_ticks": -10,
+            "exclude_self": true,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sacred_monarchy",
+    "name": "Sacred Monarchy",
+    "min_era": 0,
+    "max_era": 3,
+    "required_traits": {
+      "monarchical": 3,
+      "religious": 4
+    },
+    "weights": {
+      "monarchical": 2,
+      "religious": 3
+    },
+    "priority": 3,
+    "incompatible_traits": [],
+    "description": "Each third religious activation restores 5 diplomatic life and gains 2 diplomatic resources.",
+    "abilities": [
+      {
+        "id": "sacred_legitimacy",
+        "trigger": "event_count",
+        "event_tag": "religious",
+        "every": 3,
+        "cost": {},
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 5,
+            "scalable": false
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 2,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "warrior_confederation",
+    "name": "Warrior Confederation",
+    "min_era": 0,
+    "max_era": 3,
+    "required_traits": {
+      "confederal": 4,
+      "militarist": 3
+    },
+    "weights": {
+      "confederal": 2,
+      "militarist": 3
+    },
+    "priority": 3,
+    "incompatible_traits": [],
+    "description": "Every 10s, each loyal ally generates 1 military resource.",
+    "abilities": [
+      {
+        "id": "allied_levies",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {},
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "military",
+            "amount": 1,
+            "per_ally": true,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "administrative_monarchy",
+    "name": "Administrative Monarchy",
+    "min_era": 0,
+    "max_era": 3,
+    "required_traits": {
+      "monarchical": 3,
+      "centralized": 4
+    },
+    "weights": {
+      "monarchical": 2,
+      "centralized": 3
+    },
+    "priority": 3,
+    "incompatible_traits": [],
+    "description": "Institution resource costs are reduced by ten percent.",
+    "passive_modifiers": [
+      {
+        "stat": "cost",
+        "category": "institution",
+        "multiplier": 0.9
+      }
+    ],
+    "abilities": [
+      {
+        "id": "efficient_administration",
+        "trigger": "battle_start",
+        "cost": {},
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 0,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "feudal_monarchy",
+    "name": "Feudal Monarchy",
+    "min_era": 1,
+    "max_era": 3,
+    "required_traits": {
+      "monarchical": 3,
+      "aristocratic": 4
+    },
+    "weights": {
+      "monarchical": 2,
+      "aristocratic": 3
+    },
+    "priority": 4,
+    "incompatible_traits": [],
+    "description": "Every 10s, each loyal noble ally generates 1 military resource.",
+    "abilities": [
+      {
+        "id": "noble_obligations",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {},
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "military",
+            "amount": 1,
+            "per_ally": true,
+            "per_tag": "noble",
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "absolute_monarchy",
+    "name": "Absolute Monarchy",
+    "min_era": 2,
+    "max_era": 3,
+    "required_traits": {
+      "monarchical": 4,
+      "centralized": 5
+    },
+    "weights": {
+      "monarchical": 3,
+      "centralized": 3
+    },
+    "priority": 5,
+    "incompatible_traits": [],
+    "description": "Every 15s, freely activate the highest-cost military or diplomatic card.",
+    "abilities": [
+      {
+        "id": "royal_decree",
+        "trigger": "timer",
+        "cooldown_ticks": 150,
+        "cost": {},
+        "effects": [
+          {
+            "op": "activate_card",
+            "target": "self",
+            "selector": "highest_cost_card",
+            "dimensions": [
+              "military",
+              "diplomatic"
+            ],
+            "exclude_self": true,
+            "cost_policy": "free",
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "parliamentary_democracy",
+    "name": "Parliamentary Democracy",
+    "min_era": 3,
+    "max_era": 3,
+    "required_traits": {
+      "republican": 3,
+      "popular": 5
+    },
+    "weights": {
+      "republican": 2,
+      "popular": 3
+    },
+    "priority": 5,
+    "incompatible_traits": [],
+    "description": "Every 10s, restore 4 diplomatic life while economic and cultural life both exceed 60.",
+    "abilities": [
+      {
+        "id": "public_mandate",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {},
+        "conditions": [
+          {
+            "type": "life_above",
+            "dimension": "economic",
+            "amount": 60
+          },
+          {
+            "type": "life_above",
+            "dimension": "cultural",
+            "amount": 60
+          }
+        ],
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 4,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "military_autocracy",
+    "name": "Military Autocracy",
+    "min_era": 0,
+    "max_era": 3,
+    "required_traits": {
+      "centralized": 4,
+      "militarist": 5
+    },
+    "weights": {
+      "centralized": 2,
+      "militarist": 3
+    },
+    "priority": 4,
+    "incompatible_traits": [],
+    "description": "Once military life falls to 50, increase military generation by 1 per second for 10s.",
+    "abilities": [
+      {
+        "id": "emergency_mobilization",
+        "trigger": "life_threshold",
+        "dimension": "military",
+        "threshold": 50,
+        "once": true,
+        "cost": {},
+        "effects": [
+          {
+            "op": "modify_generation",
+            "target": "self",
+            "dimension": "military",
+            "amount": 1,
+            "duration_ticks": 100,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "corporate_oligarchy",
+    "name": "Corporate Oligarchy",
+    "min_era": 3,
+    "max_era": 3,
+    "required_traits": {
+      "commercial": 5,
+      "aristocratic": 3
+    },
+    "weights": {
+      "commercial": 4,
+      "aristocratic": 3
+    },
+    "priority": 5,
+    "incompatible_traits": [],
+    "description": "Each third trade activation applies 1 dependency.",
+    "abilities": [
+      {
+        "id": "market_capture",
+        "trigger": "event_count",
+        "event_tag": "trade",
+        "every": 3,
+        "cost": {},
+        "effects": [
+          {
+            "op": "add_status",
+            "target": "enemy",
+            "status": "dependency",
+            "amount": 1,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "technocratic_republic",
+    "name": "Technocratic Republic",
+    "min_era": 3,
+    "max_era": 3,
+    "required_traits": {
+      "republican": 3,
+      "scholarly": 5
+    },
+    "weights": {
+      "republican": 2,
+      "scholarly": 5
+    },
+    "priority": 5,
+    "incompatible_traits": [],
+    "description": "Technology activations accelerate another technology by one second.",
+    "abilities": [
+      {
+        "id": "applied_research",
+        "trigger": "event_count",
+        "event_tag": "technology",
+        "every": 1,
+        "cost": {},
+        "effects": [
+          {
+            "op": "modify_cooldown",
+            "target": "self",
+            "selector": "tagged_card",
+            "category": "technology",
+            "amount_ticks": -10,
+            "exclude_self": true,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  }
+]

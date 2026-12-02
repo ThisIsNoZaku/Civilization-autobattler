@@ -1,0 +1,80 @@
+[
+  {
+    "id": "border_crisis",
+    "title": "A Border in Dispute",
+    "description": "A neighboring city contests your frontier. Mobilize defenders or negotiate a lasting settlement.",
+    "choices": [
+      {"label": "Fortify the frontier", "description": "Recruit a military card from the current era.", "action": "grant", "dimensions": ["military"]},
+      {"label": "Send an embassy", "description": "Recruit a diplomatic card from the current era.", "action": "grant", "dimensions": ["diplomatic"]},
+      {"label": "Harden the garrison", "description": "Upgrade an eligible military card already owned.", "action": "upgrade", "dimensions": ["military"]}
+    ]
+  },
+  {
+    "id": "merchant_caravan",
+    "title": "The Merchant Caravan",
+    "description": "Travelers bring trade contacts and unfamiliar institutions.",
+    "choices": [
+      {"label": "Open a trading post", "description": "Gain an economic card from the current era.", "action": "grant", "dimensions": ["economic"]},
+      {"label": "Invest in existing trade", "description": "Upgrade an eligible economic card.", "action": "upgrade", "dimensions": ["economic"]},
+      {"label": "Reorganize the market", "description": "Replace an eligible owned card with an economic card.", "action": "replace", "dimensions": ["economic"]}
+    ]
+  },
+  {
+    "id": "cultural_renaissance",
+    "title": "A Flourishing of Ideas",
+    "description": "Patrons compete to support a new generation of artists and thinkers.",
+    "choices": [
+      {"label": "Sponsor the arts", "description": "Gain a cultural card from the current era.", "action": "grant", "dimensions": ["cultural"]},
+      {"label": "Expand the academy", "description": "Upgrade an eligible cultural card.", "action": "upgrade", "dimensions": ["cultural"]}
+    ]
+  },
+  {
+    "id": "reform_petition",
+    "title": "Petition for Reform",
+    "description": "Citizens ask you to reconsider the institutions that govern their lives.",
+    "choices": [
+      {"label": "Adopt new institutions", "description": "Replace an eligible card with a diplomatic institution.", "action": "replace", "dimensions": ["diplomatic"]},
+      {"label": "Strengthen established institutions", "description": "Upgrade an eligible diplomatic card.", "action": "upgrade", "dimensions": ["diplomatic"]},
+      {"label": "Support civic culture", "description": "Gain a cultural card.", "action": "grant", "dimensions": ["cultural"]}
+    ]
+  },
+  {
+    "id": "military_innovation",
+    "title": "Lessons from the Field",
+    "description": "Veterans propose a new doctrine, while commanders request better equipment.",
+    "choices": [
+      {"label": "Promote the veterans", "description": "Upgrade an eligible military card.", "action": "upgrade", "dimensions": ["military"]},
+      {"label": "Adopt a new doctrine", "description": "Replace an eligible card with a military card.", "action": "replace", "dimensions": ["military"]}
+    ]
+  },
+  {
+    "id": "public_works",
+    "title": "The Public Works Debate",
+    "description": "A surplus can fund prosperity, public confidence, or cultural achievement.",
+    "choices": [
+      {"label": "Build for prosperity", "description": "Gain an economic card.", "action": "grant", "dimensions": ["economic"]},
+      {"label": "Build for the people", "description": "Gain a diplomatic card.", "action": "grant", "dimensions": ["diplomatic"]},
+      {"label": "Build for posterity", "description": "Gain a cultural card.", "action": "grant", "dimensions": ["cultural"]}
+    ]
+  },
+  {
+    "id": "foreign_delegation",
+    "title": "A Foreign Delegation",
+    "description": "Visiting dignitaries offer competing examples of strength and cooperation.",
+    "choices": [
+      {"label": "Exchange ambassadors", "description": "Gain a diplomatic card.", "action": "grant", "dimensions": ["diplomatic"]},
+      {"label": "Study their armies", "description": "Gain a military card.", "action": "grant", "dimensions": ["military"]},
+      {"label": "Renew old treaties", "description": "Upgrade an eligible diplomatic card.", "action": "upgrade", "dimensions": ["diplomatic"]}
+    ]
+  },
+  {
+    "id": "changing_times",
+    "title": "Changing Times",
+    "description": "Your civilization must decide whether to preserve, improve, or replace its inheritance.",
+    "choices": [
+      {"label": "Preserve and improve", "description": "Upgrade any eligible owned card.", "action": "upgrade"},
+      {"label": "Make room for the new", "description": "Replace an eligible owned card with a current-era card.", "action": "replace"},
+      {"label": "Broaden the civilization", "description": "Gain a new current-era card.", "action": "grant"}
+    ]
+  }
+]

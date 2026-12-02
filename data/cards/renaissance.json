@@ -1,0 +1,653 @@
+[
+  {
+    "id": "renaissance.standing_army",
+    "name": "Standing Army",
+    "rarity": "common",
+    "era": 2,
+    "category": "institution",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "militarist": 2,
+      "centralized": 1
+    },
+    "tags": [
+      "army",
+      "war",
+      "conditional"
+    ],
+    "description": "Spend 4 military every 8s: deal 8 military damage. Superior military strength refunds 2 military resources.",
+    "abilities": [
+      {
+        "id": "professionalize",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "military": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "military",
+            "amount": 2,
+            "scalable": true,
+            "conditions": [
+              {
+                "type": "military_strength_greater"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.gunpowder_artillery",
+    "name": "Gunpowder Artillery",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "technology",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "militarist": 1,
+      "scholarly": 1
+    },
+    "tags": [
+      "siege",
+      "devastation",
+      "conditional"
+    ],
+    "description": "Spend 5 military every 11s: deal 8 military damage and apply 2 devastation; consume 2 own threat for 4 economic damage.",
+    "abilities": [
+      {
+        "id": "bombard",
+        "trigger": "timer",
+        "cooldown_ticks": 110,
+        "cost": {
+          "military": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "add_status",
+            "target": "enemy",
+            "status": "devastation",
+            "amount": 2,
+            "scalable": false
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 4,
+            "scalable": true,
+            "status_cost": {
+              "threat": 2
+            },
+            "status_cost_target": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.naval_blockade",
+    "name": "Naval Blockade",
+    "rarity": "common",
+    "era": 2,
+    "category": "institution",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "militarist": 1,
+      "commercial": 1
+    },
+    "tags": [
+      "naval",
+      "isolation",
+      "dependency"
+    ],
+    "description": "Spend 4 military every 10s: deal 5 economic damage and apply 2 isolation. Enemy dependency enables draining 2 economic resources.",
+    "abilities": [
+      {
+        "id": "blockade",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "military": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 5,
+            "scalable": true
+          },
+          {
+            "op": "add_status",
+            "target": "enemy",
+            "status": "isolation",
+            "amount": 2,
+            "scalable": false
+          },
+          {
+            "op": "drain_resource",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 2,
+            "scalable": true,
+            "conditions": [
+              {
+                "type": "status_at_least",
+                "target": "enemy",
+                "status": "dependency",
+                "amount": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.stock_exchange",
+    "name": "Stock Exchange",
+    "rarity": "common",
+    "era": 2,
+    "category": "institution",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "commercial": 2,
+      "republican": 1
+    },
+    "tags": [
+      "commerce",
+      "trade",
+      "conditional"
+    ],
+    "description": "Spend 3 economic every 9s: gain 5 economic resources. Every third economic activation deals 3 economic damage.",
+    "abilities": [
+      {
+        "id": "exchange",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "economic": 3
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 5,
+            "scalable": true
+          }
+        ]
+      },
+      {
+        "id": "speculate",
+        "trigger": "event_count",
+        "event_tag": "economic_activation",
+        "every": 3,
+        "cost": {},
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.chartered_companies",
+    "name": "Chartered Companies",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "ally",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "commercial": 2,
+      "aristocratic": 1,
+      "monarchical": 1
+    },
+    "tags": [
+      "ally",
+      "dependency",
+      "upkeep"
+    ],
+    "description": "Spend 3 economic every 10s: steal 3 economic resources and apply 2 dependency. Diplomatic upkeep 2.",
+    "upkeep": 2,
+    "upkeep_dimension": "diplomatic",
+    "abilities": [
+      {
+        "id": "charter",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "economic": 3
+        },
+        "effects": [
+          {
+            "op": "steal_resource",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          },
+          {
+            "op": "add_status",
+            "target": "enemy",
+            "status": "dependency",
+            "amount": 2,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.maritime_insurance",
+    "name": "Maritime Insurance",
+    "rarity": "common",
+    "era": 2,
+    "category": "technology",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "commercial": 1,
+      "confederal": 1
+    },
+    "tags": [
+      "naval",
+      "defense",
+      "trade"
+    ],
+    "description": "Spend 3 economic every 9s: shield 5 economic life and remove 1 dependency. Every third economic activation restores 2 military life.",
+    "abilities": [
+      {
+        "id": "insure",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "economic": 3
+        },
+        "effects": [
+          {
+            "op": "shield",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 5,
+            "scalable": true
+          },
+          {
+            "op": "remove_status",
+            "target": "self",
+            "status": "dependency",
+            "amount": 1,
+            "scalable": false
+          }
+        ]
+      },
+      {
+        "id": "underwrite",
+        "trigger": "event_count",
+        "event_tag": "economic_activation",
+        "every": 3,
+        "cost": {},
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "military",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.royal_bureaucracy",
+    "name": "Royal Bureaucracy",
+    "rarity": "common",
+    "era": 2,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "centralized": 2,
+      "monarchical": 2
+    },
+    "tags": [
+      "law",
+      "generation"
+    ],
+    "description": "Spend 4 diplomatic every 10s: restore 4 diplomatic life and boost economic generation by 0.3 per second for 10s.",
+    "abilities": [
+      {
+        "id": "bureaucracy",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "diplomatic": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "modify_generation",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 0.3,
+            "duration_ticks": 100,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.dynastic_marriage",
+    "name": "Dynastic Marriage",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "value",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "monarchical": 1,
+      "aristocratic": 1
+    },
+    "tags": [
+      "diplomacy",
+      "ally",
+      "conditional"
+    ],
+    "description": "Spend 3 diplomatic every 10s: restore 4 diplomatic life. Owning an ally also restores 3 military life.",
+    "abilities": [
+      {
+        "id": "dynasty",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "diplomatic": 3
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "military",
+            "amount": 3,
+            "scalable": true,
+            "conditions": [
+              {
+                "type": "ally_count_at_least",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.ambassadors",
+    "name": "Ambassadors",
+    "rarity": "common",
+    "era": 2,
+    "category": "ally",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "confederal": 1,
+      "scholarly": 1
+    },
+    "tags": [
+      "ally",
+      "diplomacy",
+      "upkeep"
+    ],
+    "description": "Spend 3 diplomatic every 8s: deal 5 diplomatic damage and remove 1 isolation. Diplomatic upkeep 1.",
+    "upkeep": 1,
+    "upkeep_dimension": "diplomatic",
+    "abilities": [
+      {
+        "id": "embassy",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "diplomatic": 3
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "diplomatic",
+            "amount": 5,
+            "scalable": true
+          },
+          {
+            "op": "remove_status",
+            "target": "self",
+            "status": "isolation",
+            "amount": 1,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.printing_press",
+    "name": "Printing Press",
+    "rarity": "common",
+    "era": 2,
+    "category": "technology",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "scholarly": 1,
+      "popular": 1
+    },
+    "tags": [
+      "education",
+      "art",
+      "unrest"
+    ],
+    "description": "Spend 3 cultural every 8s: deal 4 cultural damage and apply 1 unrest. At battle start highest-cost card activates 10% faster.",
+    "abilities": [
+      {
+        "id": "print",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "cultural": 3
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "add_status",
+            "target": "enemy",
+            "status": "unrest",
+            "amount": 1,
+            "scalable": false
+          }
+        ]
+      },
+      {
+        "id": "disseminate",
+        "trigger": "battle_start",
+        "cost": {},
+        "effects": [
+          {
+            "op": "modify_cooldown",
+            "target": "self",
+            "selector": "highest_cost_card",
+            "factor": 0.9,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.religious_reform",
+    "name": "Religious Reform",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "value",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "religious": 1,
+      "popular": 1,
+      "republican": 1
+    },
+    "tags": [
+      "religious",
+      "conditional",
+      "unrest"
+    ],
+    "description": "Spend 3 cultural every 9s: remove 2 unrest and restore 4 cultural life. Every third cultural activation deals 3 diplomatic damage.",
+    "abilities": [
+      {
+        "id": "reform",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "cultural": 3
+        },
+        "effects": [
+          {
+            "op": "remove_status",
+            "target": "self",
+            "status": "unrest",
+            "amount": 2,
+            "scalable": false
+          },
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      },
+      {
+        "id": "awakening",
+        "trigger": "event_count",
+        "event_tag": "cultural_activation",
+        "every": 3,
+        "cost": {},
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "diplomatic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.scientific_academies",
+    "name": "Scientific Academies",
+    "rarity": "rare",
+    "era": 2,
+    "category": "institution",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "scholarly": 2,
+      "centralized": 1
+    },
+    "tags": [
+      "science",
+      "education",
+      "generation"
+    ],
+    "description": "Spend 3 cultural every 10s: gain 3 economic resources and boost cultural generation by 0.3 per second for 10s.",
+    "abilities": [
+      {
+        "id": "experiment",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "cultural": 3
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          },
+          {
+            "op": "modify_generation",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 0.3,
+            "duration_ticks": 100,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  }
+]

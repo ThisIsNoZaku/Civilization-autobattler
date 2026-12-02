@@ -1,0 +1,302 @@
+[
+  {
+    "schema_version": 1,
+    "content_version": "0.1",
+    "ghost_id": "renaissance.limited_crown",
+    "era_index": 2,
+    "display_name": "The Limited Crown",
+    "government_id": "administrative_monarchy",
+    "initial_modifiers": {},
+    "seed_metadata": {
+      "seed": 301,
+      "archetype": "constitutional_balance"
+    },
+    "active_cards": [
+      {
+        "definition_id": "renaissance.dynastic_marriage",
+        "instance_id": 1,
+        "level": 1,
+        "slot_index": 0
+      },
+      {
+        "definition_id": "renaissance.royal_bureaucracy",
+        "instance_id": 2,
+        "level": 1,
+        "slot_index": 1
+      },
+      {
+        "definition_id": "classical.philosophy",
+        "instance_id": 3,
+        "level": 1,
+        "slot_index": 2
+      },
+      {
+        "definition_id": "classical.citizen_assembly",
+        "instance_id": 4,
+        "level": 1,
+        "slot_index": 3
+      },
+      {
+        "definition_id": "renaissance.printing_press",
+        "instance_id": 5,
+        "level": 1,
+        "slot_index": 4
+      },
+      {
+        "definition_id": "renaissance.religious_reform",
+        "instance_id": 6,
+        "level": 1,
+        "slot_index": 5
+      },
+      {
+        "definition_id": "classical.academy",
+        "instance_id": 7,
+        "level": 1,
+        "slot_index": 6
+      },
+      {
+        "definition_id": "classical.irrigation",
+        "instance_id": 8,
+        "level": 1,
+        "slot_index": 7
+      },
+      {
+        "definition_id": "classical.grain_storage",
+        "instance_id": 9,
+        "level": 1,
+        "slot_index": 8
+      },
+      {
+        "definition_id": "renaissance.standing_army",
+        "instance_id": 10,
+        "level": 1,
+        "slot_index": 9
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "content_version": "0.1",
+    "ghost_id": "renaissance.powder_empire",
+    "era_index": 2,
+    "display_name": "The Powder Empire",
+    "government_id": "absolute_monarchy",
+    "initial_modifiers": {},
+    "seed_metadata": {
+      "seed": 302,
+      "archetype": "siege_logistics"
+    },
+    "active_cards": [
+      {
+        "definition_id": "renaissance.standing_army",
+        "instance_id": 1,
+        "level": 1,
+        "slot_index": 0
+      },
+      {
+        "definition_id": "renaissance.gunpowder_artillery",
+        "instance_id": 2,
+        "level": 1,
+        "slot_index": 1
+      },
+      {
+        "definition_id": "classical.fortified_city",
+        "instance_id": 3,
+        "level": 2,
+        "slot_index": 2
+      },
+      {
+        "definition_id": "classical.irrigation",
+        "instance_id": 4,
+        "level": 1,
+        "slot_index": 3
+      },
+      {
+        "definition_id": "classical.civil_administration",
+        "instance_id": 5,
+        "level": 1,
+        "slot_index": 4
+      },
+      {
+        "definition_id": "renaissance.royal_bureaucracy",
+        "instance_id": 6,
+        "level": 1,
+        "slot_index": 5
+      },
+      {
+        "definition_id": "classical.military_roads",
+        "instance_id": 7,
+        "level": 1,
+        "slot_index": 6
+      },
+      {
+        "definition_id": "classical.royal_granaries",
+        "instance_id": 8,
+        "level": 1,
+        "slot_index": 7
+      },
+      {
+        "definition_id": "classical.river_valley",
+        "instance_id": 9,
+        "level": 1,
+        "slot_index": 8
+      },
+      {
+        "definition_id": "classical.academy",
+        "instance_id": 10,
+        "level": 1,
+        "slot_index": 9
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "content_version": "0.1",
+    "ghost_id": "renaissance.ocean_exchange",
+    "era_index": 2,
+    "display_name": "The Ocean Exchange",
+    "government_id": "merchant_republic",
+    "initial_modifiers": {},
+    "seed_metadata": {
+      "seed": 303,
+      "archetype": "maritime_finance"
+    },
+    "active_cards": [
+      {
+        "definition_id": "renaissance.stock_exchange",
+        "instance_id": 1,
+        "level": 1,
+        "slot_index": 0
+      },
+      {
+        "definition_id": "renaissance.chartered_companies",
+        "instance_id": 2,
+        "level": 1,
+        "slot_index": 1
+      },
+      {
+        "definition_id": "renaissance.maritime_insurance",
+        "instance_id": 3,
+        "level": 1,
+        "slot_index": 2
+      },
+      {
+        "definition_id": "medieval.merchant_guilds",
+        "instance_id": 4,
+        "level": 1,
+        "slot_index": 3
+      },
+      {
+        "definition_id": "classical.merchant_fleet",
+        "instance_id": 5,
+        "level": 1,
+        "slot_index": 4
+      },
+      {
+        "definition_id": "classical.coinage",
+        "instance_id": 6,
+        "level": 1,
+        "slot_index": 5
+      },
+      {
+        "definition_id": "classical.philosophy",
+        "instance_id": 7,
+        "level": 1,
+        "slot_index": 6
+      },
+      {
+        "definition_id": "classical.citizen_assembly",
+        "instance_id": 8,
+        "level": 1,
+        "slot_index": 7
+      },
+      {
+        "definition_id": "classical.natural_harbor",
+        "instance_id": 9,
+        "level": 1,
+        "slot_index": 8
+      },
+      {
+        "definition_id": "medieval.trade_caravans",
+        "instance_id": 10,
+        "level": 1,
+        "slot_index": 9
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "content_version": "0.1",
+    "ghost_id": "renaissance.envoys_compact",
+    "era_index": 2,
+    "display_name": "The Envoys' Compact",
+    "government_id": "warrior_confederation",
+    "initial_modifiers": {},
+    "seed_metadata": {
+      "seed": 304,
+      "archetype": "diplomatic_allies"
+    },
+    "active_cards": [
+      {
+        "definition_id": "renaissance.ambassadors",
+        "instance_id": 1,
+        "level": 1,
+        "slot_index": 0
+      },
+      {
+        "definition_id": "classical.defensive_pact",
+        "instance_id": 2,
+        "level": 1,
+        "slot_index": 1
+      },
+      {
+        "definition_id": "classical.clan_alliances",
+        "instance_id": 3,
+        "level": 1,
+        "slot_index": 2
+      },
+      {
+        "definition_id": "classical.city_state_ally",
+        "instance_id": 4,
+        "level": 1,
+        "slot_index": 3
+      },
+      {
+        "definition_id": "classical.merchant_ally",
+        "instance_id": 5,
+        "level": 1,
+        "slot_index": 4
+      },
+      {
+        "definition_id": "medieval.merchant_leagues",
+        "instance_id": 6,
+        "level": 1,
+        "slot_index": 5
+      },
+      {
+        "definition_id": "medieval.trade_caravans",
+        "instance_id": 7,
+        "level": 1,
+        "slot_index": 6
+      },
+      {
+        "definition_id": "classical.imperial_tolerance",
+        "instance_id": 8,
+        "level": 1,
+        "slot_index": 7
+      },
+      {
+        "definition_id": "classical.arbitration",
+        "instance_id": 9,
+        "level": 1,
+        "slot_index": 8
+      },
+      {
+        "definition_id": "classical.foreign_customs",
+        "instance_id": 10,
+        "level": 1,
+        "slot_index": 9
+      }
+    ]
+  }
+]

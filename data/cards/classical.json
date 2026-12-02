@@ -1,0 +1,2192 @@
+[
+  {
+    "id": "classical.legion",
+    "name": "Legion",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "republican": 2,
+      "militarist": 2
+    },
+    "tags": [
+      "army",
+      "citizen",
+      "offensive",
+      "war"
+    ],
+    "description": "Spend 4 military every 8s: deal 12 military damage.",
+    "abilities": [
+      {
+        "id": "assault",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "military": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 12,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.fortified_city",
+    "name": "Fortified City",
+    "rarity": "common",
+    "era": 0,
+    "category": "territory",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "centralized": 2
+    },
+    "tags": [
+      "defense",
+      "architecture",
+      "deterrence"
+    ],
+    "description": "Spend 3 military every 8s: restore 8 military life.",
+    "abilities": [
+      {
+        "id": "walls",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "military": 3
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "military",
+            "amount": 8,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.raiding_parties",
+    "name": "Raiding Parties",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "militarist": 1,
+      "confederal": 1
+    },
+    "tags": [
+      "army",
+      "raid",
+      "war"
+    ],
+    "description": "Spend 3 military every 6s: steal 4 economic resources and deal 4 economic damage.",
+    "abilities": [
+      {
+        "id": "raid",
+        "trigger": "timer",
+        "cooldown_ticks": 60,
+        "cost": {
+          "military": 3
+        },
+        "effects": [
+          {
+            "op": "steal_resource",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.horse_archers",
+    "name": "Horse Archers",
+    "rarity": "common",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "militarist": 2,
+      "aristocratic": 1
+    },
+    "tags": [
+      "army",
+      "cavalry",
+      "threat",
+      "war"
+    ],
+    "description": "Spend 4 military every 7s: deal 8 military damage and apply 2 threat.",
+    "abilities": [
+      {
+        "id": "skirmish",
+        "trigger": "timer",
+        "cooldown_ticks": 70,
+        "cost": {
+          "military": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "add_status",
+            "target": "self",
+            "status": "threat",
+            "amount": 2,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.display_of_force",
+    "name": "Display of Force",
+    "rarity": "common",
+    "era": 0,
+    "category": "value",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "militarist": 1,
+      "monarchical": 1
+    },
+    "tags": [
+      "threat",
+      "coercion",
+      "deterrence"
+    ],
+    "description": "Spend 2 military every 5s: apply 3 threat.",
+    "abilities": [
+      {
+        "id": "intimidate",
+        "trigger": "timer",
+        "cooldown_ticks": 50,
+        "cost": {
+          "military": 2
+        },
+        "effects": [
+          {
+            "op": "add_status",
+            "target": "self",
+            "status": "threat",
+            "amount": 3,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.tribute_demand",
+    "name": "Tribute Demand",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "monarchical": 1,
+      "militarist": 1
+    },
+    "tags": [
+      "coercion",
+      "threat",
+      "trade"
+    ],
+    "description": "Spend 2 military and 4 own threat every 8s: deal 8 diplomatic damage and steal 3 economic resources.",
+    "abilities": [
+      {
+        "id": "demand",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "military": 2
+        },
+        "status_cost": {
+          "threat": 4
+        },
+        "status_cost_target": "self",
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "diplomatic",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "steal_resource",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.river_valley",
+    "name": "River Valley",
+    "rarity": "common",
+    "era": 0,
+    "category": "territory",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "commercial": 1
+    },
+    "tags": [
+      "agriculture",
+      "resource"
+    ],
+    "description": "Every 5s: gain 5 economic resources.",
+    "abilities": [
+      {
+        "id": "harvest",
+        "trigger": "timer",
+        "cooldown_ticks": 50,
+        "cost": {},
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 5,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.irrigation",
+    "name": "Irrigation",
+    "rarity": "common",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "centralized": 1,
+      "scholarly": 1
+    },
+    "tags": [
+      "agriculture",
+      "generation"
+    ],
+    "description": "Spend 3 economic every 8s: gain +0.5 economic generation per second for 10s.",
+    "abilities": [
+      {
+        "id": "irrigate",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "economic": 3
+        },
+        "effects": [
+          {
+            "op": "modify_generation",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 0.5,
+            "duration_ticks": 100,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.grain_storage",
+    "name": "Grain Storage",
+    "rarity": "common",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "centralized": 1
+    },
+    "tags": [
+      "agriculture",
+      "healing"
+    ],
+    "description": "Spend 3 economic every 8s: restore 7 economic life.",
+    "abilities": [
+      {
+        "id": "ration",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "economic": 3
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 7,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.merchant_fleet",
+    "name": "Merchant Fleet",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "commercial": 2,
+      "aristocratic": 1,
+      "confederal": 1
+    },
+    "tags": [
+      "naval",
+      "trade"
+    ],
+    "description": "Spend 3 economic every 6s: gain 6 economic resources and deal 3 economic damage.",
+    "abilities": [
+      {
+        "id": "trade",
+        "trigger": "timer",
+        "cooldown_ticks": 60,
+        "cost": {
+          "economic": 3
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.trade_monopoly",
+    "name": "Trade Monopoly",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "commercial": 2,
+      "centralized": 1
+    },
+    "tags": [
+      "commerce",
+      "dependency"
+    ],
+    "description": "Spend 8 economic every 10s: deal 12 economic damage and apply 2 dependency.",
+    "abilities": [
+      {
+        "id": "monopolize",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "economic": 8
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 12,
+            "scalable": true
+          },
+          {
+            "op": "add_status",
+            "target": "enemy",
+            "status": "dependency",
+            "amount": 2,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.coinage",
+    "name": "Coinage",
+    "rarity": "common",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "commercial": 1,
+      "centralized": 1
+    },
+    "tags": [
+      "commerce",
+      "resource"
+    ],
+    "description": "Spend 2 economic every 8s: gain 3 economic and 2 diplomatic resources.",
+    "abilities": [
+      {
+        "id": "mint",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "economic": 2
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.citizen_assembly",
+    "name": "Citizen Assembly",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "republican": 2,
+      "popular": 1
+    },
+    "tags": [
+      "citizen",
+      "law",
+      "healing"
+    ],
+    "description": "Spend 3 diplomatic every 7s: restore 6 diplomatic life.",
+    "abilities": [
+      {
+        "id": "deliberate",
+        "trigger": "timer",
+        "cooldown_ticks": 70,
+        "cost": {
+          "diplomatic": 3
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 6,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.city_state_ally",
+    "name": "City-State Ally",
+    "rarity": "common",
+    "era": 0,
+    "category": "ally",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "confederal": 2,
+      "militarist": 1,
+      "republican": 1
+    },
+    "tags": [
+      "ally",
+      "noble",
+      "defense",
+      "upkeep"
+    ],
+    "description": "Spend 3 diplomatic every 8s: gain 3 military and restore 5 military life. Diplomatic upkeep 2.",
+    "upkeep": 2,
+    "upkeep_dimension": "diplomatic",
+    "abilities": [
+      {
+        "id": "reinforce",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "diplomatic": 3
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "military",
+            "amount": 3,
+            "scalable": true
+          },
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "military",
+            "amount": 5,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.merchant_ally",
+    "name": "Merchant Ally",
+    "rarity": "common",
+    "era": 0,
+    "category": "ally",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "commercial": 1,
+      "confederal": 1
+    },
+    "tags": [
+      "ally",
+      "trade",
+      "upkeep"
+    ],
+    "description": "Spend 3 diplomatic every 8s: gain 6 economic resources. Diplomatic upkeep 2.",
+    "upkeep": 2,
+    "upkeep_dimension": "diplomatic",
+    "abilities": [
+      {
+        "id": "supply",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "diplomatic": 3
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 6,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.diplomatic_mission",
+    "name": "Diplomatic Mission",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "confederal": 1,
+      "republican": 1
+    },
+    "tags": [
+      "diplomacy",
+      "offensive"
+    ],
+    "description": "Spend 4 diplomatic every 7s: deal 7 diplomatic damage.",
+    "abilities": [
+      {
+        "id": "negotiate",
+        "trigger": "timer",
+        "cooldown_ticks": 70,
+        "cost": {
+          "diplomatic": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "diplomatic",
+            "amount": 7,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.defensive_pact",
+    "name": "Defensive Pact",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "confederal": 2,
+      "militarist": 1
+    },
+    "tags": [
+      "defense",
+      "diplomacy",
+      "deterrence"
+    ],
+    "description": "Spend 4 diplomatic every 9s: restore 6 military life and remove 2 enemy threat.",
+    "abilities": [
+      {
+        "id": "guarantee",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "diplomatic": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "military",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "remove_status",
+            "target": "enemy",
+            "status": "threat",
+            "amount": 2,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.client_states",
+    "name": "Client States",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "monarchical": 1,
+      "centralized": 1
+    },
+    "tags": [
+      "diplomacy",
+      "isolation",
+      "coercion"
+    ],
+    "description": "Spend 5 diplomatic every 10s: deal 9 diplomatic damage and apply 2 isolation.",
+    "abilities": [
+      {
+        "id": "dominate",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "diplomatic": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "diplomatic",
+            "amount": 9,
+            "scalable": true
+          },
+          {
+            "op": "add_status",
+            "target": "enemy",
+            "status": "isolation",
+            "amount": 2,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.philosophy",
+    "name": "Philosophy",
+    "rarity": "common",
+    "era": 0,
+    "category": "value",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "scholarly": 2,
+      "republican": 1
+    },
+    "tags": [
+      "philosophy",
+      "education"
+    ],
+    "description": "Spend 2 cultural every 6s: gain 3 cultural resources and deal 2 cultural damage.",
+    "abilities": [
+      {
+        "id": "inquire",
+        "trigger": "timer",
+        "cooldown_ticks": 60,
+        "cost": {
+          "cultural": 2
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 3,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.academy",
+    "name": "Academy",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "scholarly": 2
+    },
+    "tags": [
+      "education",
+      "science"
+    ],
+    "description": "Spend 3 cultural every 8s: gain 3 economic and 3 cultural resources.",
+    "abilities": [
+      {
+        "id": "study",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "cultural": 3
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.civic_duty",
+    "name": "Civic Duty",
+    "rarity": "common",
+    "era": 0,
+    "category": "value",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "republican": 2,
+      "popular": 1
+    },
+    "tags": [
+      "citizen",
+      "civic",
+      "defense"
+    ],
+    "description": "Spend 3 cultural every 7s: gain 4 military resources and restore 3 cultural life.",
+    "abilities": [
+      {
+        "id": "serve",
+        "trigger": "timer",
+        "cooldown_ticks": 70,
+        "cost": {
+          "cultural": 3
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "military",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.temple_complex",
+    "name": "Temple Complex",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "religious": 2,
+      "monarchical": 1,
+      "centralized": 1
+    },
+    "tags": [
+      "religious",
+      "faith",
+      "architecture"
+    ],
+    "description": "Spend 3 cultural every 8s: restore 7 cultural life and gain 2 diplomatic resources.",
+    "abilities": [
+      {
+        "id": "worship",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "cultural": 3
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 7,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.foreign_customs",
+    "name": "Foreign Customs",
+    "rarity": "common",
+    "era": 0,
+    "category": "value",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "confederal": 1,
+      "commercial": 1
+    },
+    "tags": [
+      "diplomacy",
+      "art",
+      "offensive"
+    ],
+    "description": "Spend 4 cultural every 7s: deal 8 cultural damage.",
+    "abilities": [
+      {
+        "id": "influence",
+        "trigger": "timer",
+        "cooldown_ticks": 70,
+        "cost": {
+          "cultural": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 8,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.popular_unrest",
+    "name": "Popular Unrest",
+    "rarity": "common",
+    "era": 0,
+    "category": "value",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "popular": 2
+    },
+    "tags": [
+      "unrest",
+      "dependency",
+      "conditional"
+    ],
+    "description": "Spend 4 cultural every 9s: apply 2 unrest. Consume 2 enemy dependency, if available, for 8 diplomatic damage.",
+    "abilities": [
+      {
+        "id": "agitate",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "cultural": 4
+        },
+        "effects": [
+          {
+            "op": "add_status",
+            "target": "enemy",
+            "status": "unrest",
+            "amount": 2,
+            "scalable": false
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "diplomatic",
+            "amount": 8,
+            "scalable": true,
+            "conditions": [
+              {
+                "type": "status_at_least",
+                "target": "enemy",
+                "status": "dependency",
+                "amount": 2
+              }
+            ],
+            "status_cost": {
+              "dependency": 2
+            },
+            "status_cost_target": "enemy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.military_roads",
+    "name": "Military Roads",
+    "rarity": "common",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "centralized": 1,
+      "militarist": 1
+    },
+    "tags": [
+      "infrastructure",
+      "resource",
+      "defense"
+    ],
+    "description": "Spend 3 military every 8s: gain 3 economic resources and shield 4 cultural life.",
+    "abilities": [
+      {
+        "id": "mobilize",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "military": 3
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          },
+          {
+            "op": "shield",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.naval_patrol",
+    "name": "Naval Patrol",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "militarist": 1,
+      "commercial": 1
+    },
+    "tags": [
+      "naval",
+      "defense"
+    ],
+    "description": "Spend 3 military every 7s: shield 4 economic life and deal 3 military damage.",
+    "abilities": [
+      {
+        "id": "patrol",
+        "trigger": "timer",
+        "cooldown_ticks": 70,
+        "cost": {
+          "military": 3
+        },
+        "effects": [
+          {
+            "op": "shield",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.siege_engineers",
+    "name": "Siege Engineers",
+    "rarity": "common",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "militarist": 1,
+      "scholarly": 1
+    },
+    "tags": [
+      "siege",
+      "devastation",
+      "war"
+    ],
+    "description": "Spend 5 military every 10s: deal 9 military damage and apply 2 devastation.",
+    "abilities": [
+      {
+        "id": "besiege",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "military": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 9,
+            "scalable": true
+          },
+          {
+            "op": "add_status",
+            "target": "enemy",
+            "status": "devastation",
+            "amount": 2,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.warrior_aristocracy",
+    "name": "Warrior Aristocracy",
+    "rarity": "common",
+    "era": 0,
+    "category": "value",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "aristocratic": 2,
+      "militarist": 1
+    },
+    "tags": [
+      "leadership",
+      "army",
+      "conditional"
+    ],
+    "description": "Spend 3 military every 8s: deal 6 military damage; an army card enables 2 threat.",
+    "abilities": [
+      {
+        "id": "command",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "military": 3
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "add_status",
+            "target": "self",
+            "status": "threat",
+            "amount": 2,
+            "scalable": false,
+            "conditions": [
+              {
+                "type": "has_tag",
+                "target": "self",
+                "tag": "army"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.militia",
+    "name": "Militia",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "popular": 1,
+      "republican": 1
+    },
+    "tags": [
+      "army",
+      "citizen",
+      "defense"
+    ],
+    "description": "Once military life falls to 50, restore 10 military life and gain 4 military resources.",
+    "abilities": [
+      {
+        "id": "rally",
+        "trigger": "life_threshold",
+        "dimension": "military",
+        "threshold": 50,
+        "once": true,
+        "cost": {},
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "military",
+            "amount": 10,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "military",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.deterrent_fleet",
+    "name": "Deterrent Fleet",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "military"
+    ],
+    "traits": {
+      "militarist": 1,
+      "confederal": 1
+    },
+    "tags": [
+      "naval",
+      "threat",
+      "deterrence"
+    ],
+    "description": "Spend 4 military every 9s: remove 3 enemy threat and shield 4 diplomatic life.",
+    "abilities": [
+      {
+        "id": "deter",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "military": 4
+        },
+        "effects": [
+          {
+            "op": "remove_status",
+            "target": "enemy",
+            "status": "threat",
+            "amount": 3,
+            "scalable": false
+          },
+          {
+            "op": "shield",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.natural_harbor",
+    "name": "Natural Harbor",
+    "rarity": "common",
+    "era": 0,
+    "category": "territory",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "commercial": 1,
+      "confederal": 1
+    },
+    "tags": [
+      "naval",
+      "trade",
+      "resource"
+    ],
+    "description": "At battle start gain 4 economic resources. Every 8s gain 3 economic resources.",
+    "abilities": [
+      {
+        "id": "anchorage",
+        "trigger": "battle_start",
+        "cost": {},
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      },
+      {
+        "id": "port",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {},
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.iron_mines",
+    "name": "Iron Mines",
+    "rarity": "common",
+    "era": 0,
+    "category": "territory",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "commercial": 1,
+      "militarist": 1
+    },
+    "tags": [
+      "production",
+      "resource"
+    ],
+    "description": "Spend 2 economic every 7s: gain 4 military and 1 economic resources.",
+    "abilities": [
+      {
+        "id": "smelt",
+        "trigger": "timer",
+        "cooldown_ticks": 70,
+        "cost": {
+          "economic": 2
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "military",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 1,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.pastoralism",
+    "name": "Pastoralism",
+    "rarity": "common",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "confederal": 1,
+      "popular": 1
+    },
+    "tags": [
+      "agriculture",
+      "healing"
+    ],
+    "description": "Spend 2 economic every 9s: restore 4 economic and 3 military life.",
+    "abilities": [
+      {
+        "id": "provision",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "economic": 2
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "military",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.land_surveying",
+    "name": "Land Surveying",
+    "rarity": "common",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "centralized": 1,
+      "scholarly": 1
+    },
+    "tags": [
+      "science",
+      "defense"
+    ],
+    "description": "Spend 3 economic every 10s: gain 4 economic resources and shield 4 cultural life.",
+    "abilities": [
+      {
+        "id": "survey",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "economic": 3
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "shield",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.royal_granaries",
+    "name": "Royal Granaries",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "monarchical": 2,
+      "centralized": 1
+    },
+    "tags": [
+      "agriculture",
+      "defense"
+    ],
+    "description": "Spend 4 economic every 9s: restore 5 economic and 4 diplomatic life.",
+    "abilities": [
+      {
+        "id": "distribute",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "economic": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 5,
+            "scalable": true
+          },
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.market_district",
+    "name": "Market District",
+    "rarity": "common",
+    "era": 0,
+    "category": "territory",
+    "dimensions": [
+      "economic"
+    ],
+    "traits": {
+      "commercial": 2,
+      "popular": 1
+    },
+    "tags": [
+      "commerce",
+      "trade"
+    ],
+    "description": "Every 6s gain 3 economic resources. Each third economic activation restores 2 economic life.",
+    "abilities": [
+      {
+        "id": "market",
+        "trigger": "timer",
+        "cooldown_ticks": 60,
+        "cost": {},
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      },
+      {
+        "id": "circulation",
+        "trigger": "event_count",
+        "event_tag": "economic_activation",
+        "every": 3,
+        "cost": {},
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.clan_alliances",
+    "name": "Clan Alliances",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "confederal": 2,
+      "militarist": 1,
+      "aristocratic": 1
+    },
+    "tags": [
+      "diplomacy",
+      "defense"
+    ],
+    "description": "Spend 3 diplomatic every 8s: shield 4 military and restore 3 diplomatic life.",
+    "abilities": [
+      {
+        "id": "kinship",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "diplomatic": 3
+        },
+        "effects": [
+          {
+            "op": "shield",
+            "target": "self",
+            "dimension": "military",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.royal_roads",
+    "name": "Royal Roads",
+    "rarity": "common",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "monarchical": 1,
+      "centralized": 1
+    },
+    "tags": [
+      "infrastructure",
+      "resource"
+    ],
+    "description": "Spend 2 diplomatic every 8s: gain 3 diplomatic and 2 economic resources.",
+    "abilities": [
+      {
+        "id": "couriers",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "diplomatic": 2
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 3,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.tribute_system",
+    "name": "Tribute System",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "monarchical": 1,
+      "commercial": 1
+    },
+    "tags": [
+      "dependency",
+      "trade",
+      "coercion"
+    ],
+    "description": "Spend 3 diplomatic every 8s: apply 1 dependency; own threat of at least 2 enables stealing 3 economic resources.",
+    "abilities": [
+      {
+        "id": "tribute",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "diplomatic": 3
+        },
+        "effects": [
+          {
+            "op": "add_status",
+            "target": "enemy",
+            "status": "dependency",
+            "amount": 1,
+            "scalable": false
+          },
+          {
+            "op": "steal_resource",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true,
+            "conditions": [
+              {
+                "type": "status_at_least",
+                "target": "self",
+                "status": "threat",
+                "amount": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.civil_administration",
+    "name": "Civil Administration",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "centralized": 2,
+      "scholarly": 1
+    },
+    "tags": [
+      "law",
+      "healing"
+    ],
+    "description": "Spend 3 diplomatic every 8s: restore 5 diplomatic life and remove 1 unrest.",
+    "abilities": [
+      {
+        "id": "administer",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "diplomatic": 3
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 5,
+            "scalable": true
+          },
+          {
+            "op": "remove_status",
+            "target": "self",
+            "status": "unrest",
+            "amount": 1,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.imperial_tolerance",
+    "name": "Imperial Tolerance",
+    "rarity": "common",
+    "era": 0,
+    "category": "value",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "monarchical": 1,
+      "confederal": 1
+    },
+    "tags": [
+      "diplomacy",
+      "healing"
+    ],
+    "description": "Spend 3 diplomatic every 9s: restore 4 cultural life and remove 2 isolation.",
+    "abilities": [
+      {
+        "id": "accommodate",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "diplomatic": 3
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "remove_status",
+            "target": "self",
+            "status": "isolation",
+            "amount": 2,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.arbitration",
+    "name": "Arbitration",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic"
+    ],
+    "traits": {
+      "republican": 1,
+      "confederal": 1
+    },
+    "tags": [
+      "law",
+      "defense"
+    ],
+    "description": "Spend 3 diplomatic every 7s: shield 4 economic life and remove 1 threat.",
+    "abilities": [
+      {
+        "id": "mediate",
+        "trigger": "timer",
+        "cooldown_ticks": 70,
+        "cost": {
+          "diplomatic": 3
+        },
+        "effects": [
+          {
+            "op": "shield",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "remove_status",
+            "target": "enemy",
+            "status": "threat",
+            "amount": 1,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.divine_kingship",
+    "name": "Divine Kingship",
+    "rarity": "common",
+    "era": 0,
+    "category": "value",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "monarchical": 2,
+      "religious": 1
+    },
+    "tags": [
+      "religious",
+      "leadership",
+      "defense"
+    ],
+    "description": "Spend 3 cultural every 9s: shield 5 diplomatic life and gain 2 cultural resources.",
+    "abilities": [
+      {
+        "id": "consecrate",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "cultural": 3
+        },
+        "effects": [
+          {
+            "op": "shield",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 5,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.priesthood",
+    "name": "Priesthood",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "religious": 2,
+      "monarchical": 1,
+      "aristocratic": 1
+    },
+    "tags": [
+      "religious",
+      "faith",
+      "ritual"
+    ],
+    "description": "Spend 3 cultural every 8s: restore 4 cultural life. Each third cultural activation gains 3 diplomatic resources.",
+    "abilities": [
+      {
+        "id": "ritual",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "cultural": 3
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      },
+      {
+        "id": "ceremony",
+        "trigger": "event_count",
+        "event_tag": "cultural_activation",
+        "every": 3,
+        "cost": {},
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.monumental_architecture",
+    "name": "Monumental Architecture",
+    "rarity": "common",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "monarchical": 1,
+      "centralized": 1
+    },
+    "tags": [
+      "architecture",
+      "art",
+      "defense"
+    ],
+    "description": "At battle start shield 6 military life. Spend 4 cultural every 10s: deal 7 cultural damage.",
+    "abilities": [
+      {
+        "id": "awe",
+        "trigger": "battle_start",
+        "cost": {},
+        "effects": [
+          {
+            "op": "shield",
+            "target": "self",
+            "dimension": "military",
+            "amount": 6,
+            "scalable": true
+          }
+        ]
+      },
+      {
+        "id": "monument",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "cultural": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 7,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.public_debate",
+    "name": "Public Debate",
+    "rarity": "common",
+    "era": 0,
+    "category": "value",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "republican": 1,
+      "scholarly": 1,
+      "popular": 1
+    },
+    "tags": [
+      "philosophy",
+      "education"
+    ],
+    "description": "Spend 3 cultural every 8s: deal 4 cultural damage and gain 2 diplomatic resources.",
+    "abilities": [
+      {
+        "id": "debate",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "cultural": 3
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.theater",
+    "name": "Theater",
+    "rarity": "common",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "popular": 2,
+      "commercial": 1
+    },
+    "tags": [
+      "art",
+      "festival",
+      "defense"
+    ],
+    "description": "Spend 2 cultural every 7s: shield 3 economic life and remove 1 unrest.",
+    "abilities": [
+      {
+        "id": "perform",
+        "trigger": "timer",
+        "cooldown_ticks": 70,
+        "cost": {
+          "cultural": 2
+        },
+        "effects": [
+          {
+            "op": "shield",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          },
+          {
+            "op": "remove_status",
+            "target": "self",
+            "status": "unrest",
+            "amount": 1,
+            "scalable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.martial_tradition",
+    "name": "Martial Tradition",
+    "rarity": "common",
+    "era": 0,
+    "category": "value",
+    "dimensions": [
+      "cultural"
+    ],
+    "traits": {
+      "militarist": 2,
+      "aristocratic": 1
+    },
+    "tags": [
+      "war",
+      "army",
+      "conditional"
+    ],
+    "description": "Spend 3 cultural every 9s: gain 4 military resources; an army card enables 3 military damage.",
+    "abilities": [
+      {
+        "id": "tradition",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "cultural": 3
+        },
+        "effects": [
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "military",
+            "amount": 4,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 3,
+            "scalable": true,
+            "conditions": [
+              {
+                "type": "has_tag",
+                "target": "self",
+                "tag": "army"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
