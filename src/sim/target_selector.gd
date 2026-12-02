@@ -67,7 +67,15 @@ static func sources(side: Dictionary, selector: String, origin: Dictionary, rng:
 			var b_id: String = str(b["id"])
 			return int(a_id) < int(b_id) if a_id.is_valid_int() and b_id.is_valid_int() else a_id < b_id
 		)
-	if selector in ["self_ally", "enemy_ally", "highest_cost_card", "highest_damage_card", "tagged_card"] and not result.is_empty():
+	if selector in ["enemy", "opponent", "other", "rival_life", "player", "rival"]:
+		result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			if int(a["slot_index"]) != int(b["slot_index"]):
+				return int(a["slot_index"]) < int(b["slot_index"])
+			var a_id: String = str(a["id"])
+			var b_id: String = str(b["id"])
+			return int(a_id) < int(b_id) if a_id.is_valid_int() and b_id.is_valid_int() else a_id < b_id
+		)
+	if selector in ["enemy", "opponent", "other", "rival_life", "player", "rival", "self_ally", "enemy_ally", "highest_cost_card", "highest_damage_card", "tagged_card"] and not result.is_empty():
 		return [result[0]]
 	return result
 

@@ -782,7 +782,7 @@ func _check_finish(allow_timeout: bool = true) -> void:
 	var rival: Dictionary = _sides[1]
 	var player_dead: bool = _collapsed(player)
 	var rival_dead: bool = _collapsed(rival)
-	if player_dead or rival_dead:
+	if kind == "dominance" and (player_dead or rival_dead):
 		_finished = true
 		if player_dead and rival_dead:
 			var player_total: float = SideState.total_life_fraction(player)
@@ -790,7 +790,14 @@ func _check_finish(allow_timeout: bool = true) -> void:
 			_winner = "draw" if is_equal_approx(player_total, rival_total) else ("player" if player_total > rival_total else "rival")
 		else:
 			_winner = "rival" if player_dead else "player"
-		_reason = "mutual_collapse" if player_dead and rival_dead else "collapse"
+		_reason = "zero_life"
+		return
+	# Specialized encounters require their declared goal. An unrelated depleted
+	# rival bar is not victory, while player collapse always fails the objective.
+	if kind != "dominance" and player_dead:
+		_finished = true
+		_winner = "rival"
+		_reason = "zero_life"
 		return
 	var success: bool = false
 	match kind:

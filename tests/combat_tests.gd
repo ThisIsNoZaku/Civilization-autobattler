@@ -151,6 +151,12 @@ static func _operations(failures: Array[String]) -> void:
 	catalog = _fixture({"suppress": [_start([{"op": "suppress_card", "duration_ticks": 100, "target": "enemy"}])], "attack": [_timer([_op("damage_life", 10, "military", "enemy")], 8)]})
 	result = CombatEngine.new(catalog).simulate(_snapshot(["suppress"]), _snapshot(["attack"]), {"duration_ticks": 100}, 3)
 	_expect(result["final_sides"]["player"]["life"]["military"] == 90.0, "Due80 suppressed until100 activates100 without cooldown reset", failures)
+	for target: String in ["enemy", "opponent"]:
+		catalog = _fixture({"suppress": [_start([{"op": "suppress_card", "duration_ticks": 20, "target": target}])], "attack": [_timer([_op("damage_life", 10, "military", "enemy")], 1)]})
+		result = CombatEngine.new(catalog).simulate(_snapshot(["suppress"]), _snapshot(["attack", "attack"]), {"duration_ticks": 10}, 3)
+		var enemy_cards: Array = result["final_sides"]["rival"]["active_cards"]
+		_expect(enemy_cards[0]["suppressed_until"] == 20 and enemy_cards[1]["suppressed_until"] == -1 and result["final_sides"]["player"]["life"]["military"] == 90.0,
+			"Side-selector card operation selects one stable enemy, not wholeboard: " + target, failures)
 
 
 static func _pressure_and_allies(failures: Array[String]) -> void:
@@ -186,16 +192,30 @@ static func _objectives(failures: Array[String]) -> void:
 		if kind == "raid":
 			encounter["target"] = 5
 		var result: Dictionary = CombatEngine.new(catalog).simulate(_snapshot(["a"]), _snapshot([]), encounter, 2)
-		_expect(result["winner"] == "player" and result["objective_result"]["success"], "Specialized objective success: " + kind, failures)
+		_expect(result["winner"] == "player" and result["objective_result"]["success"] and result["reason"] == "objective", "Specialized objective success: " + kind, failures)
 	var catalog: ContentCatalog = _fixture({"a": [_start([_op("damage", 100, "military", "opponent")])]})
 	var result: Dictionary = CombatEngine.new(catalog).simulate(_snapshot(["a"]), _snapshot(["a"]), {}, 4)
-	_expect(result["winner"] in ["player", "rival"] and result["reason"] == "collapse", "First lethal independent action wins; defeated side cannot execute", failures)
+	_expect(result["winner"] in ["player", "rival"] and result["reason"] == "zero_life", "First lethal independent action wins; defeated side cannot execute", failures)
 	catalog = _fixture({"a": [_start([_op("damage_life", 100, "military", "both")])]})
 	result = CombatEngine.new(catalog).simulate(_snapshot(["a"]), _snapshot([]), {}, 4)
-	_expect(result["winner"] == "draw" and result["reason"] == "mutual_collapse", "Both sides zero during one atomic action use total-fraction tie-break", failures)
+	_expect(result["winner"] == "draw" and result["reason"] == "zero_life", "Both sides zero during one atomic action use total-fraction tie-break", failures)
 	catalog = _fixture({"a": [_start([_op("damage_life", 100, "military", "both"), _op("damage_life", 20, "cultural", "enemy")])]})
 	result = CombatEngine.new(catalog).simulate(_snapshot(["a"]), _snapshot([]), {}, 4)
-	_expect(result["winner"] == "player", "Atomic mutualcollapse chooses higher totalfraction before drawing", failures)
+	_expect(result["winner"] == "player" and result["reason"] == "zero_life", "Atomic mutualcollapse chooses higher totalfraction before drawing", failures)
+	for kind: String in ["raid", "coercion", "cultural_influence", "deterrence"]:
+		catalog = _fixture({"a": [_start([_op("damage_life", 100, "military", "enemy")])]})
+		var encounter: Dictionary = {"objective": kind, "duration_ticks": 10}
+		if kind == "deterrence":
+			encounter["target"] = 101
+		result = CombatEngine.new(catalog).simulate(_snapshot(["a"]), _snapshot([]), encounter, 4)
+		_expect(result["winner"] == "rival" and result["reason"] == "timeout" and not result["objective_result"]["success"] and result["elapsed_ticks"] == 10,
+			"Unrelated enemy zero-life cannot bypass specialized objective: " + kind, failures)
+	catalog = _fixture({"a": [_start([_op("damage_life", 100, "military", "enemy"), _op("steal_resource", 5, "economic", "enemy")])]})
+	result = CombatEngine.new(catalog).simulate(_snapshot(["a"]), _snapshot([]), {"objective": "raid", "target": 5}, 4)
+	_expect(result["winner"] == "player" and result["reason"] == "objective" and result["objective_result"]["success"], "Specialized goal satisfied in same action as enemy depletion wins by objective", failures)
+	catalog = _fixture({"a": [_start([_op("damage_life", 100, "military", "self"), _op("steal_resource", 5, "economic", "enemy")])]})
+	result = CombatEngine.new(catalog).simulate(_snapshot(["a"]), _snapshot([]), {"objective": "raid", "target": 5}, 4)
+	_expect(result["winner"] == "rival" and result["reason"] == "zero_life" and not result["objective_result"]["success"], "Player collapse fails specialized objective even when goal completes in same action", failures)
 
 
 static func _canonical_conditions_and_selectors(failures: Array[String]) -> void:
@@ -227,6 +247,7 @@ static func _canonical_conditions_and_selectors(failures: Array[String]) -> void
 	_expect(TargetSelector.sources(side, "highest_cost_card", origin, rng)[0]["id"] == "10", "highest_cost_card selector", failures)
 	_expect(TargetSelector.sources(side, "highest_damage_card", origin, rng)[0]["id"] == "20", "highest_damage_card selector", failures)
 	_expect(TargetSelector.sources(side, "tagged_card", origin, rng, {"tag": "army"})[0]["id"] == "10", "tagged_card selector", failures)
+	_expect(TargetSelector.sources({"sources": [expensive, cheap]}, "enemy", origin, rng)[0]["id"] == "20", "Default enemy card selection sorts by slot before choosing one", failures)
 
 
 static func _timeout_and_pressure_mapping(failures: Array[String]) -> void:
