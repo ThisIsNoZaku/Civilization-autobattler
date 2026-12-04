@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://src/ui/main.gd" id="1"]
+[ext_resource type="Script" path="res://src/ui/controllers/navigation_controller.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/components/confirm_dialog.tscn" id="3"]
 
 [node name="AgeOfRivals" type="Control"]
 layout_mode = 3
@@ -10,3 +12,78 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0901961, 0.109804, 0.137255, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="ScreenHost" type="MarginContainer" parent="SafeArea"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="OverlayHost" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TooltipHost" type="Control" parent="OverlayHost"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DialogHost" type="Control" parent="OverlayHost"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ConfirmDialog" parent="OverlayHost/DialogHost" instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="ToastHost" type="VBoxContainer" parent="OverlayHost"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -420.0
+offset_top = 136.0
+offset_right = -32.0
+offset_bottom = 304.0
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 2
+
+[node name="Navigation" type="Node" parent="." node_paths=PackedStringArray("host")]
+script = ExtResource("2")
+host = NodePath("../SafeArea/ScreenHost")

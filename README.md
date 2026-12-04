@@ -22,15 +22,16 @@ godot --headless --path . --script res://tests/run_tests.gd
 
 Use your installation's `godot4` executable instead if necessary. Tests use
 separate `user://tests/` save paths. To run a targeted suite, append
-`-- combat_tests` (or `content_tests`, `run_flow_tests`, `ui_tests`).
+`-- combat_tests` (or `content_tests`, `run_flow_tests`, `ui_tests`,
+`presentation_tests`, `component_tests`).
 
 ## Play
 
 1. Enter an integer seed and begin, or resume a local save.
 2. Resolve four events per era. Each choice shows the particular card, upgrade,
    or replacement it will apply. New cards enter unlimited reserve.
-3. Before each conflict, toggle active cards and use the arrows to reorder them.
-   The board previews the resulting government before confirmation. Capacity is
+3. Before each conflict, drag cards between reserve and board slots (or select a
+   card and use the inspector actions) to arrange the active board. The board previews the resulting government before confirmation. Capacity is
    8 in Classical/Medieval, 10 in Renaissance, and 12 in Modern. Up to two copies
    of a definition can be active; duplicate instances and earlier-era cards are
    otherwise allowed.
@@ -101,9 +102,44 @@ hard-coded classes.
 - `src/persistence/`: safe-boundary JSON saves and replaceable ghost repository.
   A future remote repository must return detached validated snapshots without
   changing simulation rules.
-- `src/ui/` and `scenes/`: Control-based screens and reusable card, choice, and
-  dimension panels.
-- `tests/`: content, combat, run/persistence, and UI-command regression suites.
+- `src/ui/`: presentation layer, components, navigation, and screens (below).
+- `tests/`: content, combat, run/persistence, presentation, component, and
+  end-to-end UI regression suites.
+
+### UI architecture
+
+The UI only reads domain state and sends intents to `RunController`; it never
+mutates domain objects directly.
+
+- `src/ui/presentation/`: `UiPalette`, the theme builder, `UiGlossary`
+  (player-facing names and icons), `UiFormatters`, `UiLayout` breakpoints
+  (wide ≥1440, compact ≥1024, tablet ≥768, narrow), and immutable view models
+  built by `ViewModelFactory`.
+- `src/ui/components/` + `scenes/components/`: reusable controls (card view,
+  card slot, life bar, resource counter, dimension/government panels, inspector,
+  era header, event choice, confirm dialog). Each exposes `bind(model)` and emits
+  intent signals.
+- `src/ui/controllers/navigation_controller.gd`: maps run phases to screens.
+- `src/ui/screens/` + `scenes/screens/`: menu, draft, board, combat, results.
+- `scenes/main.tscn`: app root with safe area, screen host, toast/dialog
+  overlays, and UI scaling (Interface scale 85–150%).
+
+The base resolution is 1920×1080 with `canvas_items` stretch and `expand`
+aspect. After editing `ui_theme_builder.gd`, regenerate the theme:
+
+```sh
+godot --headless --path . --script res://tools/build_theme.gd
+```
+
+### Placeholder art and fonts
+
+Every icon and illustration in `assets/ui/icons/` and `assets/ui/placeholders/`
+is generated placeholder art with a visible **PLACEHOLDER** watermark. Replace
+it with final art before release. Regenerate with
+`python3 tools/generate_placeholder_art.py`.
+
+Fonts in `assets/ui/fonts/` are Cinzel and Source Sans 3, used under the SIL
+Open Font License (licence files sit alongside the fonts).
 
 JSON dimensions use stable IDs in canonical order:
 `military`, `economic`, `diplomatic`, `cultural`. Cards use stable IDs such as
