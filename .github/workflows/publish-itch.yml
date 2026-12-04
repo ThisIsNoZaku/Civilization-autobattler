@@ -46,6 +46,8 @@ jobs:
 
       - name: Import and test
         run: |
+          # First pass populates .godot/imported; the project theme fails to load until fonts are imported.
+          godot --headless --path . --editor --import --quit >/dev/null 2>&1 || true
           godot --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log"
           if grep -Eq 'SCRIPT ERROR:|^ERROR:' "$RUNNER_TEMP/import.log"; then exit 1; fi
           godot --headless --path . --script res://tests/run_tests.gd 2>&1 | tee "$RUNNER_TEMP/tests.log"
