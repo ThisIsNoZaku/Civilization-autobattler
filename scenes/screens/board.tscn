@@ -1,6 +1,185 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://src/ui/board_screen.gd" id="1"]
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/ui/screens/board_screen.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/components/era_header.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/components/government_panel.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/components/card_inspector.tscn" id="4"]
+
 [node name="Board" type="VBoxContainer"]
 size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 12
 script = ExtResource("1")
+
+[node name="Header" parent="." instance=ExtResource("2")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Notice" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"Metadata"
+
+[node name="Dimensions" type="GridContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 4
+
+[node name="Body" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Government" parent="Body" instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Center" type="VBoxContainer" parent="Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+theme_override_constants/separation = 8
+
+[node name="BoardHeading" type="Label" parent="Body/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SectionHeading"
+
+[node name="SlotScroll" type="ScrollContainer" parent="Body/Center"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+horizontal_scroll_mode = 0
+
+[node name="SlotGrid" type="GridContainer" parent="Body/Center/SlotScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 16
+columns = 4
+
+[node name="ReserveBar" type="HBoxContainer" parent="Body/Center"]
+layout_mode = 2
+
+[node name="ReserveHeading" type="Label" parent="Body/Center/ReserveBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SectionHeading"
+
+[node name="Filter" type="OptionButton" parent="Body/Center/ReserveBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 40)
+layout_mode = 2
+tooltip_text = "Filter reserve by dimension"
+
+[node name="Search" type="LineEdit" parent="Body/Center/ReserveBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+placeholder_text = "Search reserve"
+clear_button_enabled = true
+
+[node name="ClearFilters" type="Button" parent="Body/Center/ReserveBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+text = "Clear"
+
+[node name="ReserveDrop" type="PanelContainer" parent="Body/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"EmptySlot"
+tooltip_text = "Drop an active card here to return it to reserve."
+
+[node name="ReserveScroll" type="ScrollContainer" parent="Body/Center/ReserveDrop"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="ReserveContent" type="VBoxContainer" parent="Body/Center/ReserveDrop/ReserveScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ReserveEmpty" type="Label" parent="Body/Center/ReserveDrop/ReserveScroll/ReserveContent"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"Metadata"
+
+[node name="ReserveFlow" type="HFlowContainer" parent="Body/Center/ReserveDrop/ReserveScroll/ReserveContent"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="Inspector" parent="Body" instance=ExtResource("4")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Actions" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="GovernmentToggle" type="Button" parent="Actions"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+toggle_mode = true
+text = "Government"
+
+[node name="Status" type="VBoxContainer" parent="Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Validation" type="Label" parent="Actions/Status"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"WarningLabel"
+autowrap_mode = 3
+
+[node name="PendingLabel" type="Label" parent="Actions/Status"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"Metadata"
+
+[node name="Reset" type="Button" parent="Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+text = "Reset changes"
+
+[node name="SkipOptional" type="Button" parent="Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+text = "Skip optional conflict"
+
+[node name="ConfirmBoard" type="Button" parent="Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+text = "Confirm board"
+
+[node name="Fight" type="Button" parent="Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Confirm & resolve conflict"

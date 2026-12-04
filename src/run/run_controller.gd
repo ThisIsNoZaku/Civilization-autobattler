@@ -9,6 +9,8 @@ var state: RunState
 var catalog: ContentCatalog
 var last_combat: Dictionary = {}
 var notice: String = ""
+## Incremented on every published change so presentation commands can detect stale views.
+var revision: int = 0
 var save_repository: SaveRepository
 var ghost_repository: GhostRepository
 var _rng := RandomNumberGenerator.new()
@@ -18,12 +20,14 @@ func _init(content: ContentCatalog, save_path: String = "user://run.json", ghost
 	save_repository = SaveRepository.new(catalog, save_path)
 	ghost_repository = LocalGhostRepository.new(catalog, ghost_directory.path_join("ghosts.json"))
 
-func new_run(seed: int) -> void:
+func new_run(seed: int, civilization_name: String = "") -> void:
 	_rng.seed = seed
 	state = RunState.new()
 	state.seed_value = seed
 	state.run_id = "%s-%s" % [str(Time.get_unix_time_from_system()).replace(".", ""), str(Time.get_ticks_usec())]
 	state.civilization.civilization_id = state.run_id
+	if not civilization_name.strip_edges().is_empty():
+		state.civilization.name = civilization_name.strip_edges().left(40)
 	last_combat = {}
 	notice = ""
 	var available: Array[String] = []
@@ -151,18 +155,9 @@ func choose_event(index: int) -> bool:
 func set_board(instance_ids: Array[int]) -> bool:
 	if state == null or state.phase not in ["event", "board"]:
 		return false
-	if instance_ids.is_empty() or instance_ids.size() > ACTIVE_SLOTS[state.era_index]:
-		return _reject("Choose between one and %d active cards." % ACTIVE_SLOTS[state.era_index])
-	var seen: Dictionary = {}
-	var definitions: Dictionary = {}
-	for id in instance_ids:
-		var card := state.civilization.find_card(id)
-		if card == null or seen.has(id):
-			return _reject("The board contains an unknown or repeated instance.")
-		seen[id] = true
-		definitions[card.definition_id] = int(definitions.get(card.definition_id, 0)) + 1
-		if int(definitions[card.definition_id]) > 2:
-			return _reject("At most two copies of a card definition may be active.")
+	var problem := _board_problem(instance_ids)
+	if not problem.is_empty():
+		return _reject(problem)
 	for card in state.civilization.owned_cards:
 		card.slot_index = instance_ids.find(card.instance_id)
 	state.civilization.active_instance_ids.assign(instance_ids)
@@ -171,6 +166,38 @@ func set_board(instance_ids: Array[int]) -> bool:
 	_save()
 	_emit_changed()
 	return true
+
+## Validates and resolves a proposed board exactly as set_board would, without committing it.
+func preview_board(instance_ids: Array[int]) -> Dictionary:
+	if state == null:
+		return {"valid": false, "reason": "No run is active.", "government": {}, "revision": revision}
+	var problem := _board_problem(instance_ids)
+	if state.phase not in ["event", "board"]:
+		problem = "The board cannot be changed during this phase."
+	var cards: Array[Dictionary] = []
+	for id in instance_ids:
+		var card := state.civilization.find_card(id)
+		if card != null:
+			var entry := card.to_dict()
+			entry.slot_index = cards.size()
+			cards.append(entry)
+	var government := GovernmentResolver.new(catalog).resolve(cards, state.era_index, str(state.civilization.government.get("id", "council")), state.civilization.legacy)
+	return {"valid": problem.is_empty(), "reason": problem, "government": government, "revision": revision}
+
+func _board_problem(instance_ids: Array[int]) -> String:
+	if instance_ids.is_empty() or instance_ids.size() > ACTIVE_SLOTS[state.era_index]:
+		return "Choose between one and %d active cards." % ACTIVE_SLOTS[state.era_index]
+	var seen: Dictionary = {}
+	var definitions: Dictionary = {}
+	for id in instance_ids:
+		var card := state.civilization.find_card(id)
+		if card == null or seen.has(id):
+			return "The board contains an unknown or repeated instance."
+		seen[id] = true
+		definitions[card.definition_id] = int(definitions.get(card.definition_id, 0)) + 1
+		if int(definitions[card.definition_id]) > 2:
+			return "At most two copies of a card definition may be active."
+	return ""
 
 func start_conflict() -> Dictionary:
 	if state == null or state.phase != "board":
@@ -288,5 +315,6 @@ func _reject(message: String) -> bool:
 	return false
 
 func _emit_changed() -> void:
+	revision += 1
 	changed.emit()
 	state_changed.emit()
