@@ -13,8 +13,10 @@ static func validate_card(value: Variant) -> PackedStringArray:
 	var errors: PackedStringArray = []
 	if not value is Dictionary:
 		return PackedStringArray(["card must be an object"])
-	_fields(value, ["id", "name", "era", "category", "dimensions", "traits", "tags", "abilities", "rarity"], ["description", "upkeep", "upkeep_dimension", "loyalty"], errors)
+	_fields(value, ["id", "name", "era", "category", "dimensions", "traits", "tags", "abilities", "rarity"], ["description", "upkeep", "upkeep_dimension", "loyalty", "civilization_id"], errors)
 	_id(value.get("id"), errors)
+	if value.has("civilization_id"):
+		_id(value.get("civilization_id"), errors)
 	_text(value.get("name"), "name", errors)
 	_era(value.get("era"), "era", errors)
 	if value.get("category") not in ContentCatalog.CATEGORIES:
@@ -34,6 +36,51 @@ static func validate_card(value: Variant) -> PackedStringArray:
 	if value.has("loyalty") and (not _integer(value["loyalty"], 0) or value["loyalty"] > 5):
 		errors.append("loyalty must be an integer from zero to five")
 	_abilities(value.get("abilities"), errors)
+	return errors
+
+
+static func validate_civilization(value: Variant, cards: Dictionary) -> PackedStringArray:
+	var errors: PackedStringArray = []
+	if not value is Dictionary:
+		return PackedStringArray(["civilization must be an object"])
+	_fields(value, ["id", "name", "description", "specialties", "exclusive_card_ids"], [], errors)
+	_id(value.get("id"), errors)
+	_text(value.get("name"), "name", errors)
+	_text(value.get("description"), "description", errors)
+	_strings(value.get("specialties"), "specialties", DIMENSIONS, errors, false)
+	if value.get("specialties") is Array and value.specialties.size() != 2:
+		errors.append("civilization must have exactly two specialties")
+	var card_ids: Variant = value.get("exclusive_card_ids")
+	if not card_ids is Array or card_ids.size() != 8:
+		errors.append("civilization must have exactly eight exclusive cards")
+		return errors
+	var seen: Dictionary = {}
+	var era_counts := [0, 0, 0, 0]
+	for card_id: Variant in card_ids:
+		if not card_id is String or seen.has(card_id):
+			errors.append("exclusive_card_ids must contain unique card IDs")
+			continue
+		seen[card_id] = true
+		var card: Dictionary = cards.get(card_id, {})
+		if card.is_empty():
+			errors.append("unknown exclusive card '%s'" % str(card_id))
+			continue
+		if str(card.get("civilization_id", "")) != str(value.get("id", "")):
+			errors.append("exclusive card '%s' has a different civilization owner" % card_id)
+		var era: int = int(card.get("era", -1))
+		if era < 0 or era >= era_counts.size():
+			errors.append("exclusive card '%s' has an invalid era" % card_id)
+			continue
+		era_counts[era] += 1
+		var matches_specialty := false
+		var specialties: Array = value.get("specialties", []) if value.get("specialties", []) is Array else []
+		for dimension in card.get("dimensions", []):
+			if dimension in specialties:
+				matches_specialty = true
+		if not matches_specialty:
+			errors.append("exclusive card '%s' does not match a civilization specialty" % card_id)
+	if era_counts != [2, 2, 2, 2]:
+		errors.append("civilization must have two exclusive cards in each era")
 	return errors
 
 

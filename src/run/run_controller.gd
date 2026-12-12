@@ -20,19 +20,30 @@ func _init(content: ContentCatalog, save_path: String = "user://run.json", ghost
 	save_repository = SaveRepository.new(catalog, save_path)
 	ghost_repository = LocalGhostRepository.new(catalog, ghost_directory.path_join("ghosts.json"))
 
-func new_run(seed: int, civilization_name: String = "") -> void:
+func new_run(seed: int, civilization_name: String = "", profile_id: String = "") -> void:
+	if profile_id.is_empty() and not catalog.civilizations.is_empty():
+		profile_id = str(catalog.civilizations[0].get("id", ""))
+	var profile := catalog.get_civilization(profile_id)
+	if not profile_id.is_empty() and profile.is_empty():
+		notice = "Choose a valid civilization before starting a new run."
+		_emit_changed()
+		return
 	_rng.seed = seed
 	state = RunState.new()
 	state.seed_value = seed
 	state.run_id = "%s-%s" % [str(Time.get_unix_time_from_system()).replace(".", ""), str(Time.get_ticks_usec())]
 	state.civilization.civilization_id = state.run_id
+	state.civilization.profile_id = profile_id
 	if not civilization_name.strip_edges().is_empty():
 		state.civilization.name = civilization_name.strip_edges().left(40)
+	else:
+		state.civilization.name = str(profile.get("name", "Your civilization"))
 	last_combat = {}
 	notice = ""
 	var available: Array[String] = []
 	for id in catalog.cards:
-		if int(catalog.get_card(str(id)).get("era", 0)) == 0:
+		var definition := catalog.get_card(str(id))
+		if int(definition.get("era", 0)) == 0 and catalog.card_available_to_civilization(definition, profile_id):
 			available.append(str(id))
 	available.sort()
 	var starter: Array[String] = []
@@ -45,11 +56,11 @@ func new_run(seed: int, civilization_name: String = "") -> void:
 				if not dimensions.is_empty() and str(dimensions[0]) == dimension and _damages_dimension(definition, dimension) == offensive and id not in starter:
 					candidates.append(id)
 			if not candidates.is_empty():
-				starter.append(candidates[_rng.randi_range(0, candidates.size() - 1)])
+				starter.append(catalog.choose_card_id(candidates, profile_id, _rng))
 	for id in available:
 		if starter.size() >= 8:
 			break
-		if id not in starter:
+		if id not in starter and catalog.card_available_to_civilization(catalog.get_card(id), profile_id):
 			starter.append(id)
 	for id in starter:
 		var card := _grant(id)

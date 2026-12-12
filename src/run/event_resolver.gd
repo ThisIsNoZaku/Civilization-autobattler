@@ -34,16 +34,17 @@ func draw(era: int, civilization: Civilization, rng: RandomNumberGenerator) -> D
 		var candidates: Array[String] = []
 		for id in catalog.cards:
 			var definition := catalog.get_card(str(id))
-			if int(definition.get("era", 0)) <= era and _matches(definition, choice):
+			if int(definition.get("era", 0)) <= era and catalog.card_available_to_civilization(definition, civilization.profile_id) and _matches(definition, choice):
 				candidates.append(str(id))
 		if candidates.is_empty():
 			for id in catalog.cards:
-				if int(catalog.get_card(str(id)).get("era", 0)) <= era:
+				var definition := catalog.get_card(str(id))
+				if int(definition.get("era", 0)) <= era and catalog.card_available_to_civilization(definition, civilization.profile_id):
 					candidates.append(str(id))
 		candidates.sort()
 		if candidates.is_empty():
 			continue
-		var definition_id: String = candidates[rng.randi_range(0, candidates.size() - 1)]
+		var definition_id := catalog.choose_card_id(candidates, civilization.profile_id, rng)
 		choice.action = action
 		choice.definition_id = definition_id
 		choice.label = str(choice.get("label", "Recruit")) + ": " + str(catalog.get_card(definition_id).get("name", definition_id))

@@ -81,9 +81,9 @@ func _apply_scaling() -> void:
 		navigation.apply_layout_mode(mode)
 
 
-func _on_new_run_requested(seed: int, civilization_name: String) -> void:
+func _on_new_run_requested(seed: int, civilization_name: String, profile_id: String) -> void:
 	var start := func() -> void:
-		controller.new_run(seed, civilization_name)
+		controller.new_run(seed, civilization_name, profile_id)
 		refresh()
 	if FileAccess.file_exists(controller.save_repository.path):
 		_confirm(UiGlossary.t("Overwrite saved run?"),

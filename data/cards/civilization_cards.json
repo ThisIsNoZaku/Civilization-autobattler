@@ -1,0 +1,2258 @@
+[
+  {
+    "id": "classical.crimson_laurels.war_song_cohort",
+    "name": "War-Song Cohort",
+    "rarity": "uncommon",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "military",
+      "cultural"
+    ],
+    "traits": {
+      "militarist": 1
+    },
+    "tags": [
+      "army",
+      "art",
+      "offensive"
+    ],
+    "description": "Spend 4 military every 8s: deal 6 military damage and gain 2 cultural resources.",
+    "civilization_id": "crimson_laurels",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "military": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.crimson_laurels.ceremonial_arena",
+    "name": "Ceremonial Arena",
+    "rarity": "uncommon",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "cultural",
+      "military"
+    ],
+    "traits": {
+      "scholarly": 1
+    },
+    "tags": [
+      "army",
+      "art",
+      "defense"
+    ],
+    "description": "Spend 4 cultural every 8s: restore 5 cultural life and deal 3 military damage.",
+    "civilization_id": "crimson_laurels",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "cultural": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 5,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "medieval.crimson_laurels.banner_minstrels",
+    "name": "Banner Minstrels",
+    "rarity": "uncommon",
+    "era": 1,
+    "category": "technology",
+    "dimensions": [
+      "military",
+      "cultural"
+    ],
+    "traits": {
+      "militarist": 1
+    },
+    "tags": [
+      "army",
+      "art",
+      "offensive"
+    ],
+    "description": "Spend 4 military every 9s: deal 7 military damage and gain 2 cultural resources.",
+    "civilization_id": "crimson_laurels",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "military": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 7,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "medieval.crimson_laurels.reliquary_guard",
+    "name": "Reliquary Guard",
+    "rarity": "uncommon",
+    "era": 1,
+    "category": "institution",
+    "dimensions": [
+      "cultural",
+      "military"
+    ],
+    "traits": {
+      "scholarly": 1
+    },
+    "tags": [
+      "army",
+      "art",
+      "defense"
+    ],
+    "description": "Spend 4 cultural every 9s: restore 6 cultural life and deal 4 military damage.",
+    "civilization_id": "crimson_laurels",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "cultural": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.crimson_laurels.canvas_artillery",
+    "name": "Canvas Artillery",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "technology",
+    "dimensions": [
+      "military",
+      "cultural"
+    ],
+    "traits": {
+      "militarist": 1
+    },
+    "tags": [
+      "army",
+      "art",
+      "offensive"
+    ],
+    "description": "Spend 5 military every 10s: deal 8 military damage and gain 3 cultural resources.",
+    "civilization_id": "crimson_laurels",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "military": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.crimson_laurels.humanist_muster",
+    "name": "Humanist Muster",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "institution",
+    "dimensions": [
+      "cultural",
+      "military"
+    ],
+    "traits": {
+      "scholarly": 1
+    },
+    "tags": [
+      "army",
+      "art",
+      "defense"
+    ],
+    "description": "Spend 5 cultural every 10s: restore 7 cultural life and deal 4 military damage.",
+    "civilization_id": "crimson_laurels",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "cultural": 5
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 7,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.crimson_laurels.broadcast_brigade",
+    "name": "Broadcast Brigade",
+    "rarity": "uncommon",
+    "era": 3,
+    "category": "technology",
+    "dimensions": [
+      "military",
+      "cultural"
+    ],
+    "traits": {
+      "militarist": 1
+    },
+    "tags": [
+      "army",
+      "art",
+      "offensive"
+    ],
+    "description": "Spend 5 military every 10s: deal 9 military damage and gain 3 cultural resources.",
+    "civilization_id": "crimson_laurels",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "military": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 9,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.crimson_laurels.heritage_fund",
+    "name": "Heritage Fund",
+    "rarity": "uncommon",
+    "era": 3,
+    "category": "institution",
+    "dimensions": [
+      "cultural",
+      "military"
+    ],
+    "traits": {
+      "scholarly": 1
+    },
+    "tags": [
+      "army",
+      "art",
+      "defense"
+    ],
+    "description": "Spend 5 cultural every 10s: restore 8 cultural life and deal 5 military damage.",
+    "civilization_id": "crimson_laurels",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "cultural": 5
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "cultural",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 5,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.iron_ledger.foundry_militia",
+    "name": "Foundry Militia",
+    "rarity": "uncommon",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "military",
+      "economic"
+    ],
+    "traits": {
+      "militarist": 1
+    },
+    "tags": [
+      "army",
+      "offensive",
+      "trade"
+    ],
+    "description": "Spend 4 military every 8s: deal 6 military damage and gain 2 economic resources.",
+    "civilization_id": "iron_ledger",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "military": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.iron_ledger.quartermasters_ledger",
+    "name": "Quartermaster's Ledger",
+    "rarity": "uncommon",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "economic",
+      "military"
+    ],
+    "traits": {
+      "commercial": 1
+    },
+    "tags": [
+      "army",
+      "defense",
+      "trade"
+    ],
+    "description": "Spend 4 economic every 8s: restore 5 economic life and deal 3 military damage.",
+    "civilization_id": "iron_ledger",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "economic": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 5,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "medieval.iron_ledger.guild_arsenal",
+    "name": "Guild Arsenal",
+    "rarity": "uncommon",
+    "era": 1,
+    "category": "technology",
+    "dimensions": [
+      "military",
+      "economic"
+    ],
+    "traits": {
+      "militarist": 1
+    },
+    "tags": [
+      "army",
+      "offensive",
+      "trade"
+    ],
+    "description": "Spend 4 military every 9s: deal 7 military damage and gain 2 economic resources.",
+    "civilization_id": "iron_ledger",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "military": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 7,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "medieval.iron_ledger.coin_for_swords",
+    "name": "Coin for Swords",
+    "rarity": "uncommon",
+    "era": 1,
+    "category": "institution",
+    "dimensions": [
+      "economic",
+      "military"
+    ],
+    "traits": {
+      "commercial": 1
+    },
+    "tags": [
+      "army",
+      "defense",
+      "trade"
+    ],
+    "description": "Spend 4 economic every 9s: restore 6 economic life and deal 4 military damage.",
+    "civilization_id": "iron_ledger",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "economic": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.iron_ledger.cannon_foundries",
+    "name": "Cannon Foundries",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "technology",
+    "dimensions": [
+      "military",
+      "economic"
+    ],
+    "traits": {
+      "militarist": 1
+    },
+    "tags": [
+      "army",
+      "offensive",
+      "trade"
+    ],
+    "description": "Spend 5 military every 10s: deal 8 military damage and gain 3 economic resources.",
+    "civilization_id": "iron_ledger",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "military": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.iron_ledger.war_bonds",
+    "name": "War Bonds",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "institution",
+    "dimensions": [
+      "economic",
+      "military"
+    ],
+    "traits": {
+      "commercial": 1
+    },
+    "tags": [
+      "army",
+      "defense",
+      "trade"
+    ],
+    "description": "Spend 5 economic every 10s: restore 7 economic life and deal 4 military damage.",
+    "civilization_id": "iron_ledger",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "economic": 5
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 7,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.iron_ledger.industrial_command",
+    "name": "Industrial Command",
+    "rarity": "uncommon",
+    "era": 3,
+    "category": "technology",
+    "dimensions": [
+      "military",
+      "economic"
+    ],
+    "traits": {
+      "militarist": 1
+    },
+    "tags": [
+      "army",
+      "offensive",
+      "trade"
+    ],
+    "description": "Spend 5 military every 10s: deal 9 military damage and gain 3 economic resources.",
+    "civilization_id": "iron_ledger",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "military": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 9,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.iron_ledger.defense_contractors",
+    "name": "Defense Contractors",
+    "rarity": "uncommon",
+    "era": 3,
+    "category": "institution",
+    "dimensions": [
+      "economic",
+      "military"
+    ],
+    "traits": {
+      "commercial": 1
+    },
+    "tags": [
+      "army",
+      "defense",
+      "trade"
+    ],
+    "description": "Spend 5 economic every 10s: restore 8 economic life and deal 5 military damage.",
+    "civilization_id": "iron_ledger",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "economic": 5
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 5,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.shield_compact.mutual_oath_guard",
+    "name": "Mutual Oath Guard",
+    "rarity": "uncommon",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "military",
+      "diplomatic"
+    ],
+    "traits": {
+      "militarist": 1
+    },
+    "tags": [
+      "army",
+      "diplomacy",
+      "offensive"
+    ],
+    "description": "Spend 4 military every 8s: deal 6 military damage and gain 2 diplomatic resources.",
+    "civilization_id": "shield_compact",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "military": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.shield_compact.envoys_shield",
+    "name": "Envoy's Shield",
+    "rarity": "uncommon",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic",
+      "military"
+    ],
+    "traits": {
+      "republican": 1
+    },
+    "tags": [
+      "army",
+      "defense",
+      "diplomacy"
+    ],
+    "description": "Spend 4 diplomatic every 8s: restore 5 diplomatic life and deal 3 military damage.",
+    "civilization_id": "shield_compact",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "diplomatic": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 5,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "medieval.shield_compact.marcher_alliance",
+    "name": "Marcher Alliance",
+    "rarity": "uncommon",
+    "era": 1,
+    "category": "technology",
+    "dimensions": [
+      "military",
+      "diplomatic"
+    ],
+    "traits": {
+      "militarist": 1
+    },
+    "tags": [
+      "army",
+      "diplomacy",
+      "offensive"
+    ],
+    "description": "Spend 4 military every 9s: deal 7 military damage and gain 2 diplomatic resources.",
+    "civilization_id": "shield_compact",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "military": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 7,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "medieval.shield_compact.treaty_wardens",
+    "name": "Treaty Wardens",
+    "rarity": "uncommon",
+    "era": 1,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic",
+      "military"
+    ],
+    "traits": {
+      "republican": 1
+    },
+    "tags": [
+      "army",
+      "defense",
+      "diplomacy"
+    ],
+    "description": "Spend 4 diplomatic every 9s: restore 6 diplomatic life and deal 4 military damage.",
+    "civilization_id": "shield_compact",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "diplomatic": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.shield_compact.standing_coalition",
+    "name": "Standing Coalition",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "technology",
+    "dimensions": [
+      "military",
+      "diplomatic"
+    ],
+    "traits": {
+      "militarist": 1
+    },
+    "tags": [
+      "army",
+      "diplomacy",
+      "offensive"
+    ],
+    "description": "Spend 5 military every 10s: deal 8 military damage and gain 3 diplomatic resources.",
+    "civilization_id": "shield_compact",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "military": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.shield_compact.embassy_network",
+    "name": "Embassy Network",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic",
+      "military"
+    ],
+    "traits": {
+      "republican": 1
+    },
+    "tags": [
+      "army",
+      "defense",
+      "diplomacy"
+    ],
+    "description": "Spend 5 diplomatic every 10s: restore 7 diplomatic life and deal 4 military damage.",
+    "civilization_id": "shield_compact",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "diplomatic": 5
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 7,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.shield_compact.collective_security",
+    "name": "Collective Security",
+    "rarity": "uncommon",
+    "era": 3,
+    "category": "technology",
+    "dimensions": [
+      "military",
+      "diplomatic"
+    ],
+    "traits": {
+      "militarist": 1
+    },
+    "tags": [
+      "army",
+      "diplomacy",
+      "offensive"
+    ],
+    "description": "Spend 5 military every 10s: deal 9 military damage and gain 3 diplomatic resources.",
+    "civilization_id": "shield_compact",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "military": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 9,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.shield_compact.crisis_hotline",
+    "name": "Crisis Hotline",
+    "rarity": "uncommon",
+    "era": 3,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic",
+      "military"
+    ],
+    "traits": {
+      "republican": 1
+    },
+    "tags": [
+      "army",
+      "defense",
+      "diplomacy"
+    ],
+    "description": "Spend 5 diplomatic every 10s: restore 8 diplomatic life and deal 5 military damage.",
+    "civilization_id": "shield_compact",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "diplomatic": 5
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "military",
+            "amount": 5,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.golden_lyceum.scholar_merchants",
+    "name": "Scholar-Merchants",
+    "rarity": "uncommon",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "cultural",
+      "economic"
+    ],
+    "traits": {
+      "scholarly": 1
+    },
+    "tags": [
+      "art",
+      "offensive",
+      "trade"
+    ],
+    "description": "Spend 4 cultural every 8s: deal 6 cultural damage and gain 2 economic resources.",
+    "civilization_id": "golden_lyceum",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "cultural": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.golden_lyceum.patrons_endowment",
+    "name": "Patron's Endowment",
+    "rarity": "uncommon",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "economic",
+      "cultural"
+    ],
+    "traits": {
+      "commercial": 1
+    },
+    "tags": [
+      "art",
+      "defense",
+      "trade"
+    ],
+    "description": "Spend 4 economic every 8s: restore 5 economic life and deal 3 cultural damage.",
+    "civilization_id": "golden_lyceum",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "economic": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 5,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "medieval.golden_lyceum.lyceum_of_scrolls",
+    "name": "Lyceum of Scrolls",
+    "rarity": "uncommon",
+    "era": 1,
+    "category": "technology",
+    "dimensions": [
+      "cultural",
+      "economic"
+    ],
+    "traits": {
+      "scholarly": 1
+    },
+    "tags": [
+      "art",
+      "offensive",
+      "trade"
+    ],
+    "description": "Spend 4 cultural every 9s: deal 7 cultural damage and gain 2 economic resources.",
+    "civilization_id": "golden_lyceum",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "cultural": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 7,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "medieval.golden_lyceum.silk_road_academies",
+    "name": "Silk Road Academies",
+    "rarity": "uncommon",
+    "era": 1,
+    "category": "institution",
+    "dimensions": [
+      "economic",
+      "cultural"
+    ],
+    "traits": {
+      "commercial": 1
+    },
+    "tags": [
+      "art",
+      "defense",
+      "trade"
+    ],
+    "description": "Spend 4 economic every 9s: restore 6 economic life and deal 4 cultural damage.",
+    "civilization_id": "golden_lyceum",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "economic": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.golden_lyceum.printing_syndicate",
+    "name": "Printing Syndicate",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "technology",
+    "dimensions": [
+      "cultural",
+      "economic"
+    ],
+    "traits": {
+      "scholarly": 1
+    },
+    "tags": [
+      "art",
+      "offensive",
+      "trade"
+    ],
+    "description": "Spend 5 cultural every 10s: deal 8 cultural damage and gain 3 economic resources.",
+    "civilization_id": "golden_lyceum",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "cultural": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.golden_lyceum.bankers_salon",
+    "name": "Bankers' Salon",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "institution",
+    "dimensions": [
+      "economic",
+      "cultural"
+    ],
+    "traits": {
+      "commercial": 1
+    },
+    "tags": [
+      "art",
+      "defense",
+      "trade"
+    ],
+    "description": "Spend 5 economic every 10s: restore 7 economic life and deal 4 cultural damage.",
+    "civilization_id": "golden_lyceum",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "economic": 5
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 7,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.golden_lyceum.innovation_district",
+    "name": "Innovation District",
+    "rarity": "uncommon",
+    "era": 3,
+    "category": "technology",
+    "dimensions": [
+      "cultural",
+      "economic"
+    ],
+    "traits": {
+      "scholarly": 1
+    },
+    "tags": [
+      "art",
+      "offensive",
+      "trade"
+    ],
+    "description": "Spend 5 cultural every 10s: deal 9 cultural damage and gain 3 economic resources.",
+    "civilization_id": "golden_lyceum",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "cultural": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 9,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.golden_lyceum.cultural_exports",
+    "name": "Cultural Exports",
+    "rarity": "uncommon",
+    "era": 3,
+    "category": "institution",
+    "dimensions": [
+      "economic",
+      "cultural"
+    ],
+    "traits": {
+      "commercial": 1
+    },
+    "tags": [
+      "art",
+      "defense",
+      "trade"
+    ],
+    "description": "Spend 5 economic every 10s: restore 8 economic life and deal 5 cultural damage.",
+    "civilization_id": "golden_lyceum",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "economic": 5
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "economic",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 5,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.lantern_concord.temple_of_truces",
+    "name": "Temple of Truces",
+    "rarity": "uncommon",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "cultural",
+      "diplomatic"
+    ],
+    "traits": {
+      "scholarly": 1
+    },
+    "tags": [
+      "art",
+      "diplomacy",
+      "offensive"
+    ],
+    "description": "Spend 4 cultural every 8s: deal 6 cultural damage and gain 2 diplomatic resources.",
+    "civilization_id": "lantern_concord",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "cultural": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.lantern_concord.festival_envoys",
+    "name": "Festival Envoys",
+    "rarity": "uncommon",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic",
+      "cultural"
+    ],
+    "traits": {
+      "republican": 1
+    },
+    "tags": [
+      "art",
+      "defense",
+      "diplomacy"
+    ],
+    "description": "Spend 4 diplomatic every 8s: restore 5 diplomatic life and deal 3 cultural damage.",
+    "civilization_id": "lantern_concord",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "diplomatic": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 5,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "medieval.lantern_concord.pilgrim_compact",
+    "name": "Pilgrim Compact",
+    "rarity": "uncommon",
+    "era": 1,
+    "category": "technology",
+    "dimensions": [
+      "cultural",
+      "diplomatic"
+    ],
+    "traits": {
+      "scholarly": 1
+    },
+    "tags": [
+      "art",
+      "diplomacy",
+      "offensive"
+    ],
+    "description": "Spend 4 cultural every 9s: deal 7 cultural damage and gain 2 diplomatic resources.",
+    "civilization_id": "lantern_concord",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "cultural": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 7,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "medieval.lantern_concord.monastic_diplomats",
+    "name": "Monastic Diplomats",
+    "rarity": "uncommon",
+    "era": 1,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic",
+      "cultural"
+    ],
+    "traits": {
+      "republican": 1
+    },
+    "tags": [
+      "art",
+      "defense",
+      "diplomacy"
+    ],
+    "description": "Spend 4 diplomatic every 9s: restore 6 diplomatic life and deal 4 cultural damage.",
+    "civilization_id": "lantern_concord",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "diplomatic": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.lantern_concord.public_salon",
+    "name": "Public Salon",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "technology",
+    "dimensions": [
+      "cultural",
+      "diplomatic"
+    ],
+    "traits": {
+      "scholarly": 1
+    },
+    "tags": [
+      "art",
+      "diplomacy",
+      "offensive"
+    ],
+    "description": "Spend 5 cultural every 10s: deal 8 cultural damage and gain 3 diplomatic resources.",
+    "civilization_id": "lantern_concord",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "cultural": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.lantern_concord.treaty_of_tolerance",
+    "name": "Treaty of Tolerance",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic",
+      "cultural"
+    ],
+    "traits": {
+      "republican": 1
+    },
+    "tags": [
+      "art",
+      "defense",
+      "diplomacy"
+    ],
+    "description": "Spend 5 diplomatic every 10s: restore 7 diplomatic life and deal 4 cultural damage.",
+    "civilization_id": "lantern_concord",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "diplomatic": 5
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 7,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.lantern_concord.cultural_forum",
+    "name": "Cultural Forum",
+    "rarity": "uncommon",
+    "era": 3,
+    "category": "technology",
+    "dimensions": [
+      "cultural",
+      "diplomatic"
+    ],
+    "traits": {
+      "scholarly": 1
+    },
+    "tags": [
+      "art",
+      "diplomacy",
+      "offensive"
+    ],
+    "description": "Spend 5 cultural every 10s: deal 9 cultural damage and gain 3 diplomatic resources.",
+    "civilization_id": "lantern_concord",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "cultural": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 9,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.lantern_concord.global_heritage",
+    "name": "Global Heritage",
+    "rarity": "uncommon",
+    "era": 3,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic",
+      "cultural"
+    ],
+    "traits": {
+      "republican": 1
+    },
+    "tags": [
+      "art",
+      "defense",
+      "diplomacy"
+    ],
+    "description": "Spend 5 diplomatic every 10s: restore 8 diplomatic life and deal 5 cultural damage.",
+    "civilization_id": "lantern_concord",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "diplomatic": 5
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "cultural",
+            "amount": 5,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.harbor_exchange.harbor_league",
+    "name": "Harbor League",
+    "rarity": "uncommon",
+    "era": 0,
+    "category": "technology",
+    "dimensions": [
+      "economic",
+      "diplomatic"
+    ],
+    "traits": {
+      "commercial": 1
+    },
+    "tags": [
+      "diplomacy",
+      "offensive",
+      "trade"
+    ],
+    "description": "Spend 4 economic every 8s: deal 6 economic damage and gain 2 diplomatic resources.",
+    "civilization_id": "harbor_exchange",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "economic": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classical.harbor_exchange.tollkeepers_accord",
+    "name": "Tollkeepers' Accord",
+    "rarity": "uncommon",
+    "era": 0,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic",
+      "economic"
+    ],
+    "traits": {
+      "republican": 1
+    },
+    "tags": [
+      "defense",
+      "diplomacy",
+      "trade"
+    ],
+    "description": "Spend 4 diplomatic every 8s: restore 5 diplomatic life and deal 3 economic damage.",
+    "civilization_id": "harbor_exchange",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 80,
+        "cost": {
+          "diplomatic": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 5,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "medieval.harbor_exchange.merchant_convoys",
+    "name": "Merchant Convoys",
+    "rarity": "uncommon",
+    "era": 1,
+    "category": "technology",
+    "dimensions": [
+      "economic",
+      "diplomatic"
+    ],
+    "traits": {
+      "commercial": 1
+    },
+    "tags": [
+      "diplomacy",
+      "offensive",
+      "trade"
+    ],
+    "description": "Spend 4 economic every 9s: deal 7 economic damage and gain 2 diplomatic resources.",
+    "civilization_id": "harbor_exchange",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "economic": 4
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 7,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 2,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "medieval.harbor_exchange.customs_charter",
+    "name": "Customs Charter",
+    "rarity": "uncommon",
+    "era": 1,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic",
+      "economic"
+    ],
+    "traits": {
+      "republican": 1
+    },
+    "tags": [
+      "defense",
+      "diplomacy",
+      "trade"
+    ],
+    "description": "Spend 4 diplomatic every 9s: restore 6 diplomatic life and deal 4 economic damage.",
+    "civilization_id": "harbor_exchange",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 90,
+        "cost": {
+          "diplomatic": 4
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 6,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.harbor_exchange.joint_stock_port",
+    "name": "Joint-Stock Port",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "technology",
+    "dimensions": [
+      "economic",
+      "diplomatic"
+    ],
+    "traits": {
+      "commercial": 1
+    },
+    "tags": [
+      "diplomacy",
+      "offensive",
+      "trade"
+    ],
+    "description": "Spend 5 economic every 10s: deal 8 economic damage and gain 3 diplomatic resources.",
+    "civilization_id": "harbor_exchange",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "economic": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "renaissance.harbor_exchange.maritime_congress",
+    "name": "Maritime Congress",
+    "rarity": "uncommon",
+    "era": 2,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic",
+      "economic"
+    ],
+    "traits": {
+      "republican": 1
+    },
+    "tags": [
+      "defense",
+      "diplomacy",
+      "trade"
+    ],
+    "description": "Spend 5 diplomatic every 10s: restore 7 diplomatic life and deal 4 economic damage.",
+    "civilization_id": "harbor_exchange",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "diplomatic": 5
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 7,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 4,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.harbor_exchange.trade_federation",
+    "name": "Trade Federation",
+    "rarity": "uncommon",
+    "era": 3,
+    "category": "technology",
+    "dimensions": [
+      "economic",
+      "diplomatic"
+    ],
+    "traits": {
+      "commercial": 1
+    },
+    "tags": [
+      "diplomacy",
+      "offensive",
+      "trade"
+    ],
+    "description": "Spend 5 economic every 10s: deal 9 economic damage and gain 3 diplomatic resources.",
+    "civilization_id": "harbor_exchange",
+    "abilities": [
+      {
+        "id": "specialized_strike",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "economic": 5
+        },
+        "effects": [
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 9,
+            "scalable": true
+          },
+          {
+            "op": "gain_resource",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 3,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modern.harbor_exchange.financial_protocols",
+    "name": "Financial Protocols",
+    "rarity": "uncommon",
+    "era": 3,
+    "category": "institution",
+    "dimensions": [
+      "diplomatic",
+      "economic"
+    ],
+    "traits": {
+      "republican": 1
+    },
+    "tags": [
+      "defense",
+      "diplomacy",
+      "trade"
+    ],
+    "description": "Spend 5 diplomatic every 10s: restore 8 diplomatic life and deal 5 economic damage.",
+    "civilization_id": "harbor_exchange",
+    "abilities": [
+      {
+        "id": "civic_response",
+        "trigger": "timer",
+        "cooldown_ticks": 100,
+        "cost": {
+          "diplomatic": 5
+        },
+        "effects": [
+          {
+            "op": "heal_life",
+            "target": "self",
+            "dimension": "diplomatic",
+            "amount": 8,
+            "scalable": true
+          },
+          {
+            "op": "damage_life",
+            "target": "enemy",
+            "dimension": "economic",
+            "amount": 5,
+            "scalable": true
+          }
+        ]
+      }
+    ]
+  }
+]
