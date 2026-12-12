@@ -25,7 +25,8 @@ const GOVERNMENT_IDS := ["council", "military_republic", "merchant_republic", "s
 static func run(catalog: ContentCatalog) -> Array[String]:
 	var failures: Array[String] = []
 	_expect(catalog.errors.is_empty(), "Catalog must load without errors: %s" % str(catalog.errors), failures)
-	_expect(catalog.cards.size() == 84, "Expected exactly 84 card definitions", failures)
+	_expect(catalog.cards.size() == 132, "Expected exactly 132 card definitions", failures)
+	_expect(catalog.civilizations.size() == 6, "Expected exactly six civilizations", failures)
 	_expect(catalog.governments.size() == 12, "Expected exactly twelve governments", failures)
 	_expect(catalog.events.size() == 8, "Expected exactly eight event templates", failures)
 	var counts := [0, 0, 0, 0]
@@ -46,7 +47,10 @@ static func run(catalog: ContentCatalog) -> Array[String]:
 		counts[era] += 1
 		var dimension: String = card["dimensions"][0]
 		dimension_counts[era][dimension] = int(dimension_counts[era].get(dimension, 0)) + 1
-		_expect(card["name"] in CARD_NAMES[era], "Unexpected card name/era: " + card["name"], failures)
+		if card.has("civilization_id"):
+			_expect(not catalog.get_civilization(str(card["civilization_id"])).is_empty(), "Exclusive card must reference a civilization: " + id, failures)
+		else:
+			_expect(card["name"] in CARD_NAMES[era], "Unexpected card name/era: " + card["name"], failures)
 		for ability: Dictionary in card["abilities"]:
 			triggers[ability["trigger"]] = true
 			status_cost_seen = status_cost_seen or not ability.get("status_cost", {}).is_empty()
@@ -56,12 +60,12 @@ static func run(catalog: ContentCatalog) -> Array[String]:
 					defense[dimension + ":" + effect["dimension"]] = true
 				if effect.get("status") == "threat" and effect["op"] == "add_status":
 					_expect(effect["target"] == "self", "Threat must accumulate on its owner: " + id, failures)
-	_expect(counts == [48, 12, 12, 12], "Expected 48/12/12/12 cards, got " + str(counts), failures)
+	_expect(counts == [60, 24, 24, 24], "Expected 60/24/24/24 cards, got " + str(counts), failures)
 	for era in range(4):
 		for name: String in CARD_NAMES[era]:
 			_expect(names.has(name), "Missing required card " + name, failures)
 		for dimension: String in ContentCatalog.DIMENSIONS:
-			_expect(dimension_counts[era].get(dimension, 0) == (12 if era == 0 else 3), "Incorrect primary-dimension card count", failures)
+			_expect(dimension_counts[era].get(dimension, 0) == (15 if era == 0 else 6), "Incorrect primary-dimension card count", failures)
 			for other: String in ContentCatalog.DIMENSIONS:
 				if dimension != other:
 					_expect(defense.has(dimension + ":" + other), "%s lacks defense against %s" % [dimension, other], failures)
@@ -70,11 +74,31 @@ static func run(catalog: ContentCatalog) -> Array[String]:
 	_expect(status_cost_seen, "Catalog must exercise atomic status consumption", failures)
 	_expect(catalog.get_card("not_a_real_card").is_empty(), "Unknown card should return empty dictionary", failures)
 	_governments(catalog, failures)
+	_civilizations(catalog, failures)
 	_ghosts(catalog, failures)
 	_samples(catalog, failures)
 	_threat_synergy(catalog, failures)
 	_negative_cases(catalog, failures)
 	return failures
+
+
+static func _civilizations(catalog: ContentCatalog, failures: Array[String]) -> void:
+	var pairs: Dictionary = {}
+	for civilization in catalog.civilizations:
+		_expect(civilization.is_read_only(), "Civilization definitions must be read-only", failures)
+		var specialties: Array = civilization.get("specialties", []).duplicate()
+		specialties.sort()
+		var pair := "%s+%s" % [specialties[0], specialties[1]]
+		_expect(not pairs.has(pair), "Civilization specialty pairs must be unique", failures)
+		pairs[pair] = true
+		var era_counts := [0, 0, 0, 0]
+		for id in civilization.get("exclusive_card_ids", []):
+			var card := catalog.get_card(str(id))
+			_expect(str(card.get("civilization_id", "")) == str(civilization.get("id", "")), "Exclusive card owner must match its civilization", failures)
+			if not card.is_empty():
+				era_counts[int(card.get("era", 0))] += 1
+		_expect(era_counts == [2, 2, 2, 2], "Each civilization must have two exclusive cards in every era", failures)
+	_expect(pairs.size() == 6, "All six unique specialty pairs must be represented", failures)
 
 
 static func _governments(catalog: ContentCatalog, failures: Array[String]) -> void:

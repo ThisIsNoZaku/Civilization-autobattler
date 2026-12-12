@@ -13,6 +13,15 @@ static func run(catalog: ContentCatalog) -> Array[String]:
 	tree.root.add_child(main)
 	if _find_button(main, "Begin civilization") == null:
 		failures.append("Main scene must initialize content and expose the start menu.")
+	var civilization_picker := main.find_child("Civilization", true, false) as OptionButton
+	if civilization_picker == null or civilization_picker.get_item_count() != 7:
+		failures.append("New-run menu must offer a prompt and all six civilizations.")
+	elif not str(civilization_picker.get_selected_metadata()).is_empty():
+		failures.append("New-run menu must require a civilization choice.")
+	else:
+		for index in range(1, civilization_picker.get_item_count()):
+			if str(civilization_picker.get_item_metadata(index)).is_empty():
+				failures.append("Each civilization option must carry its profile ID.")
 	main.set("controller", controller)
 	main.call("refresh")
 	if _find_button(main, "Confirm choice") == null:

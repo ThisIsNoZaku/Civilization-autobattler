@@ -26,8 +26,9 @@ static func run(catalog: ContentCatalog) -> Array[String]:
 	var save_path := directory.path_join("run.json")
 	var ghosts_path := directory.path_join("ghosts")
 	var controller := RunController.new(catalog, save_path, ghosts_path)
-	controller.new_run(9223372036854775000)
+	controller.new_run(9223372036854775000, "", "iron_ledger")
 	_check(controller.state.civilization.civilization_id == controller.state.run_id and not controller.state.civilization.name.is_empty(), "Civilization has persistent identity and display name.", failures)
+	_check(controller.state.civilization.profile_id == "iron_ledger" and controller.state.civilization.name == "Iron Ledger", "New run retains the selected civilization profile.", failures)
 	_check(controller.state.civilization.government_id == str(controller.state.civilization.government.id) and controller.state.civilization.to_dict().government_id == controller.state.civilization.government_id, "Civilization government ID stays synchronized and is serialized explicitly.", failures)
 	_check(controller.state != null and controller.state.phase == "event", "New run starts in the event phase.", failures)
 	_check(controller.state.civilization.owned_cards.size() == 8, "Balanced starter contains eight instances.", failures)
@@ -47,9 +48,30 @@ static func run(catalog: ContentCatalog) -> Array[String]:
 				has_offense = has_offense or controller._damages_dimension(definition, dimension)
 		_check(primary_count == 2 and has_offense, "Starter has two primary %s cards including an offensive option." % dimension, failures)
 	var initial_choices: Array = controller.view().choices
+	for choice in initial_choices:
+		var choice_id := str(choice.get("definition_id", ""))
+		if not choice_id.is_empty() and catalog.get_card(choice_id).has("civilization_id"):
+			_check(str(catalog.get_card(choice_id).civilization_id) == "iron_ledger", "Event choices must exclude other civilizations' exclusive cards.", failures)
 	var other := RunController.new(catalog, directory.path_join("other.json"), directory.path_join("other_ghosts"))
-	other.new_run(9223372036854775000)
+	other.new_run(9223372036854775000, "", "iron_ledger")
 	_check(initial_choices == other.view().choices, "Same seed produces the same event draft.", failures)
+	var other_profile := catalog.get_civilization("harbor_exchange")
+	var harbor_card_id := str(other_profile.exclusive_card_ids[0])
+	_check(catalog.card_available_to_civilization(catalog.get_card(harbor_card_id), "harbor_exchange"), "A civilization can recruit its exclusive cards.", failures)
+	_check(not catalog.card_available_to_civilization(catalog.get_card(harbor_card_id), "iron_ledger"), "Other civilizations cannot recruit exclusive cards.", failures)
+	var favored := RandomNumberGenerator.new()
+	favored.seed = 9876
+	var neutral := RandomNumberGenerator.new()
+	neutral.seed = 9876
+	var weighted_candidates: Array[String] = ["classical.legion", "classical.philosophy"]
+	var favored_count := 0
+	var neutral_count := 0
+	for index in range(4000):
+		if catalog.choose_card_id(weighted_candidates, "iron_ledger", favored) == "classical.legion":
+			favored_count += 1
+		if catalog.choose_card_id(weighted_candidates, "", neutral) == "classical.legion":
+			neutral_count += 1
+	_check(favored_count > neutral_count + 500, "Specialty cards receive a modest, measurable selection-weight boost.", failures)
 	var replacement_target := other.state.civilization.owned_cards[0]
 	var replacement_id := other.state.civilization.owned_cards[1].definition_id
 	var replacement_slot := replacement_target.slot_index
@@ -64,6 +86,7 @@ static func run(catalog: ContentCatalog) -> Array[String]:
 	_check(resumed.resume_run(), "Valid run can resume.", failures)
 	if resumed.state != null:
 		_check(resumed.state.seed_value == controller.state.seed_value, "Int64 seed survives JSON without precision loss.", failures)
+		_check(resumed.state.civilization.profile_id == "iron_ledger", "Save/load preserves the chosen civilization.", failures)
 		_check(resumed.state.rng_state == controller.state.rng_state, "RNG state survives JSON as a string.", failures)
 		_check(resumed.view().choices == initial_choices, "Resume preserves pending randomized choices.", failures)
 	_check(not controller.choose_event(-1) and not controller.choose_event(999), "Out-of-bounds event choices are rejected.", failures)

@@ -84,6 +84,9 @@ func _validate(data: Dictionary) -> bool:
 	var civ: Dictionary = data.civilization
 	if not civ.get("civilization_id") is String or str(civ.civilization_id).is_empty() or not civ.get("name") is String:
 		return false
+	var profile_id: Variant = civ.get("profile_id", "")
+	if not profile_id is String or (not str(profile_id).is_empty() and catalog.get_civilization(str(profile_id)).is_empty()):
+		return false
 	if not civ.get("owned_cards") is Array or not civ.get("active_instance_ids") is Array or not civ.get("government") is Dictionary or not civ.get("legacy") is Dictionary:
 		return false
 	if not valid_legacy(civ.legacy) or not civ.government.get("id") is String:
@@ -94,6 +97,8 @@ func _validate(data: Dictionary) -> bool:
 	var max_id: int = 0
 	for card in civ.owned_cards:
 		if not card is Dictionary or not card.get("definition_id") is String or catalog.get_card(card.definition_id).is_empty():
+			return false
+		if not catalog.card_available_to_civilization(catalog.get_card(card.definition_id), str(profile_id)):
 			return false
 		if not _integer_in(card.get("instance_id"), 1, 1000000) or not _integer_in(card.get("level"), 1, 3) or not _integer_in(card.get("slot_index"), -1, 11):
 			return false
@@ -134,6 +139,8 @@ func _validate(data: Dictionary) -> bool:
 			if not choice is Dictionary or not choice.get("label") is String or not choice.get("description") is String or choice.get("action") not in ["grant", "upgrade", "replace"]:
 				return false
 			if choice.action in ["grant", "replace"] and (not choice.get("definition_id") is String or catalog.get_card(choice.definition_id).is_empty()):
+				return false
+			if choice.action in ["grant", "replace"] and not catalog.card_available_to_civilization(catalog.get_card(choice.definition_id), str(profile_id)):
 				return false
 			if choice.action in ["grant", "replace"] and int(catalog.get_card(choice.definition_id).get("era", 0)) > int(data.era_index):
 				return false

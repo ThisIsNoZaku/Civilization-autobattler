@@ -6,6 +6,7 @@ var active_instance_ids: Array[int] = []
 var government: Dictionary = {"id": "council"}
 var legacy: Dictionary = {}
 var civilization_id: String = ""
+var profile_id: String = ""
 var name: String = "Your civilization"
 var government_id: String:
 	get:
@@ -31,11 +32,12 @@ func to_dict() -> Dictionary:
 	var cards: Array[Dictionary] = []
 	for card in owned_cards:
 		cards.append(card.to_dict())
-	return {"civilization_id": civilization_id, "name": name, "owned_cards": cards, "active_instance_ids": active_instance_ids.duplicate(), "government_id": government_id, "government": government.duplicate(true), "legacy": legacy.duplicate(true)}
+	return {"civilization_id": civilization_id, "profile_id": profile_id, "name": name, "owned_cards": cards, "active_instance_ids": active_instance_ids.duplicate(), "government_id": government_id, "government": government.duplicate(true), "legacy": legacy.duplicate(true)}
 
 static func from_dict(data: Dictionary) -> Civilization:
 	var result := Civilization.new()
 	result.civilization_id = str(data.get("civilization_id", ""))
+	result.profile_id = str(data.get("profile_id", ""))
 	result.name = str(data.get("name", "Your civilization"))
 	for card in data.get("owned_cards", []):
 		result.owned_cards.append(CardInstance.from_dict(card))

@@ -27,7 +27,8 @@ separate `user://tests/` save paths. To run a targeted suite, append
 
 ## Play
 
-1. Enter an integer seed and begin, or resume a local save.
+1. Choose one of six paired-specialty civilizations, enter an integer seed, and
+   begin a new run, or resume a local save.
 2. Resolve four events per era. Each choice shows the particular card, upgrade,
    or replacement it will apply. New cards enter unlimited reserve.
 3. Before each conflict, drag cards between reserve and board slots (or select a
@@ -82,8 +83,12 @@ during it. Their abilities use the same interpreter as cards.
 ## Content and architecture
 
 `data/cards/` contains 48 Classical cards and 12 each for Medieval, Renaissance,
-and Modern (84 total). `data/events.json` supplies eight reusable event
-templates. `data/governments.json` defines political requirements and abilities.
+and Modern, plus 48 civilization-exclusive cards (132 total). `data/civilizations.json`
+defines six paired-specialty civilizations, each with two unique cards per era.
+Specialty cards are weighted modestly higher in starting selections and event
+rewards; cards exclusive to other civilizations are not in the active card pool.
+`data/events.json` supplies eight reusable event templates.
+`data/governments.json` defines political requirements and abilities.
 `data/ghosts/` supplies at least four distinct opponents per era.
 The source design's 32 archetypes remain a future content roadmap, not a set of
 hard-coded classes.

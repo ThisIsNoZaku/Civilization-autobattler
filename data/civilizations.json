@@ -1,0 +1,98 @@
+[
+  {
+    "id": "crimson_laurels",
+    "name": "Crimson Laurels",
+    "description": "A martial society that turns public ceremony and shared achievement into resolve.",
+    "specialties": ["military", "cultural"],
+    "exclusive_card_ids": [
+      "classical.crimson_laurels.war_song_cohort",
+      "classical.crimson_laurels.ceremonial_arena",
+      "medieval.crimson_laurels.banner_minstrels",
+      "medieval.crimson_laurels.reliquary_guard",
+      "renaissance.crimson_laurels.canvas_artillery",
+      "renaissance.crimson_laurels.humanist_muster",
+      "modern.crimson_laurels.broadcast_brigade",
+      "modern.crimson_laurels.heritage_fund"
+    ]
+  },
+  {
+    "id": "iron_ledger",
+    "name": "Iron Ledger",
+    "description": "A disciplined power that binds its workshops, treasury, and armies together.",
+    "specialties": ["military", "economic"],
+    "exclusive_card_ids": [
+      "classical.iron_ledger.foundry_militia",
+      "classical.iron_ledger.quartermasters_ledger",
+      "medieval.iron_ledger.guild_arsenal",
+      "medieval.iron_ledger.coin_for_swords",
+      "renaissance.iron_ledger.cannon_foundries",
+      "renaissance.iron_ledger.war_bonds",
+      "modern.iron_ledger.industrial_command",
+      "modern.iron_ledger.defense_contractors"
+    ]
+  },
+  {
+    "id": "shield_compact",
+    "name": "Shield Compact",
+    "description": "A coalition that protects its members through common defense and practiced diplomacy.",
+    "specialties": ["military", "diplomatic"],
+    "exclusive_card_ids": [
+      "classical.shield_compact.mutual_oath_guard",
+      "classical.shield_compact.envoys_shield",
+      "medieval.shield_compact.marcher_alliance",
+      "medieval.shield_compact.treaty_wardens",
+      "renaissance.shield_compact.standing_coalition",
+      "renaissance.shield_compact.embassy_network",
+      "modern.shield_compact.collective_security",
+      "modern.shield_compact.crisis_hotline"
+    ]
+  },
+  {
+    "id": "golden_lyceum",
+    "name": "Golden Lyceum",
+    "description": "A thriving league of scholars and traders, enriched by ideas moving as freely as goods.",
+    "specialties": ["cultural", "economic"],
+    "exclusive_card_ids": [
+      "classical.golden_lyceum.scholar_merchants",
+      "classical.golden_lyceum.patrons_endowment",
+      "medieval.golden_lyceum.lyceum_of_scrolls",
+      "medieval.golden_lyceum.silk_road_academies",
+      "renaissance.golden_lyceum.printing_syndicate",
+      "renaissance.golden_lyceum.bankers_salon",
+      "modern.golden_lyceum.innovation_district",
+      "modern.golden_lyceum.cultural_exports"
+    ]
+  },
+  {
+    "id": "lantern_concord",
+    "name": "Lantern Concord",
+    "description": "A community of traditions that builds trust through learning, ritual, and patient negotiation.",
+    "specialties": ["cultural", "diplomatic"],
+    "exclusive_card_ids": [
+      "classical.lantern_concord.temple_of_truces",
+      "classical.lantern_concord.festival_envoys",
+      "medieval.lantern_concord.pilgrim_compact",
+      "medieval.lantern_concord.monastic_diplomats",
+      "renaissance.lantern_concord.public_salon",
+      "renaissance.lantern_concord.treaty_of_tolerance",
+      "modern.lantern_concord.cultural_forum",
+      "modern.lantern_concord.global_heritage"
+    ]
+  },
+  {
+    "id": "harbor_exchange",
+    "name": "Harbor Exchange",
+    "description": "A mercantile network whose prosperity rests on fair agreements and open sea lanes.",
+    "specialties": ["economic", "diplomatic"],
+    "exclusive_card_ids": [
+      "classical.harbor_exchange.harbor_league",
+      "classical.harbor_exchange.tollkeepers_accord",
+      "medieval.harbor_exchange.merchant_convoys",
+      "medieval.harbor_exchange.customs_charter",
+      "renaissance.harbor_exchange.joint_stock_port",
+      "renaissance.harbor_exchange.maritime_congress",
+      "modern.harbor_exchange.trade_federation",
+      "modern.harbor_exchange.financial_protocols"
+    ]
+  }
+]
