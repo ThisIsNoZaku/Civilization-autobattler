@@ -27,8 +27,10 @@ separate `user://tests/` save paths. To run a targeted suite, append
 
 ## Play
 
-1. Choose one of six paired-specialty civilizations, enter an integer seed, and
-   begin a new run, or resume a local save.
+1. Choose Sparta, Rome, Persia, Song Dynasty China, the Byzantine
+   Empire, or Phoenician Carthage, and begin a new run, or resume a local save.
+   The seed is randomized by default; regenerate it or enter an integer to
+   reproduce a run.
 2. Resolve four events per era. Each choice shows the particular card, upgrade,
    or replacement it will apply. New cards enter unlimited reserve.
 3. Before each conflict, drag cards between reserve and board slots (or select a

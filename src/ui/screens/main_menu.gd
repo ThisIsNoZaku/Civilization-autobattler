@@ -8,6 +8,7 @@ signal ui_scale_requested(scale: float)
 const UI_SCALES: Array[float] = [0.85, 1.0, 1.15, 1.3, 1.5]
 
 var controller: RunController
+var _seed_rng := RandomNumberGenerator.new()
 
 
 func setup(controller: RunController, _refresh: Callable) -> void:
@@ -41,9 +42,12 @@ func set_ui_scale(value: float) -> void:
 
 
 func _ready() -> void:
+	_seed_rng.randomize()
+	_regenerate_seed()
 	%Intro.text = UiGlossary.t("Draft and upgrade cards, arrange your board, and face a rival in each of four eras. Combat resolves automatically. Three era wins are success; losses never end your run.")
 	%Begin.pressed.connect(_on_begin)
 	%Seed.text_submitted.connect(func(_text: String) -> void: _on_begin())
+	%RegenerateSeed.pressed.connect(_regenerate_seed)
 	%Civilization.item_selected.connect(_on_civilization_selected)
 	%Resume.pressed.connect(func() -> void: resume_requested.emit())
 	%UiScale.clear()
@@ -52,6 +56,16 @@ func _ready() -> void:
 	%UiScale.select(1)
 	%UiScale.item_selected.connect(func(index: int) -> void: ui_scale_requested.emit(UI_SCALES[index]))
 	_focus_begin.call_deferred()
+
+
+func _regenerate_seed() -> void:
+	var previous: String = %Seed.text.strip_edges()
+	var generated := _seed_rng.randi()
+	while previous.is_valid_int() and generated == previous.to_int():
+		generated = _seed_rng.randi()
+	%Seed.text = str(generated)
+	if %Error.text == UiGlossary.t("Enter a whole-number seed."):
+		%Error.visible = false
 
 
 func _on_begin() -> void:

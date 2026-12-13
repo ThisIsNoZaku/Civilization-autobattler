@@ -1,7 +1,7 @@
 [
   {
     "id": "classical.crimson_laurels.war_song_cohort",
-    "name": "War-Song Cohort",
+    "name": "Spartan Agoge",
     "rarity": "uncommon",
     "era": 0,
     "category": "technology",
@@ -17,7 +17,7 @@
       "art",
       "offensive"
     ],
-    "description": "Spend 4 military every 8s: deal 6 military damage and gain 2 cultural resources.",
+    "description": "Spartan heritage: spend 4 military every 8s: deal 6 military damage and gain 2 cultural resources.",
     "civilization_id": "crimson_laurels",
     "abilities": [
       {
@@ -48,7 +48,7 @@
   },
   {
     "id": "classical.crimson_laurels.ceremonial_arena",
-    "name": "Ceremonial Arena",
+    "name": "Spartan Phalanx",
     "rarity": "uncommon",
     "era": 0,
     "category": "institution",
@@ -64,7 +64,7 @@
       "art",
       "defense"
     ],
-    "description": "Spend 4 cultural every 8s: restore 5 cultural life and deal 3 military damage.",
+    "description": "Spartan heritage: spend 4 cultural every 8s: restore 5 cultural life and deal 3 military damage.",
     "civilization_id": "crimson_laurels",
     "abilities": [
       {
@@ -95,7 +95,7 @@
   },
   {
     "id": "medieval.crimson_laurels.banner_minstrels",
-    "name": "Banner Minstrels",
+    "name": "Lacedaemonian Oath",
     "rarity": "uncommon",
     "era": 1,
     "category": "technology",
@@ -111,7 +111,7 @@
       "art",
       "offensive"
     ],
-    "description": "Spend 4 military every 9s: deal 7 military damage and gain 2 cultural resources.",
+    "description": "Spartan heritage: spend 4 military every 9s: deal 7 military damage and gain 2 cultural resources.",
     "civilization_id": "crimson_laurels",
     "abilities": [
       {
@@ -142,7 +142,7 @@
   },
   {
     "id": "medieval.crimson_laurels.reliquary_guard",
-    "name": "Reliquary Guard",
+    "name": "Dorian Drill Yard",
     "rarity": "uncommon",
     "era": 1,
     "category": "institution",
@@ -158,7 +158,7 @@
       "art",
       "defense"
     ],
-    "description": "Spend 4 cultural every 9s: restore 6 cultural life and deal 4 military damage.",
+    "description": "Spartan heritage: spend 4 cultural every 9s: restore 6 cultural life and deal 4 military damage.",
     "civilization_id": "crimson_laurels",
     "abilities": [
       {
@@ -189,7 +189,7 @@
   },
   {
     "id": "renaissance.crimson_laurels.canvas_artillery",
-    "name": "Canvas Artillery",
+    "name": "Leonidas' Legacy",
     "rarity": "uncommon",
     "era": 2,
     "category": "technology",
@@ -205,7 +205,7 @@
       "art",
       "offensive"
     ],
-    "description": "Spend 5 military every 10s: deal 8 military damage and gain 3 cultural resources.",
+    "description": "Spartan heritage: spend 5 military every 10s: deal 8 military damage and gain 3 cultural resources.",
     "civilization_id": "crimson_laurels",
     "abilities": [
       {
@@ -236,7 +236,7 @@
   },
   {
     "id": "renaissance.crimson_laurels.humanist_muster",
-    "name": "Humanist Muster",
+    "name": "Laconian Reforms",
     "rarity": "uncommon",
     "era": 2,
     "category": "institution",
@@ -252,7 +252,7 @@
       "art",
       "defense"
     ],
-    "description": "Spend 5 cultural every 10s: restore 7 cultural life and deal 4 military damage.",
+    "description": "Spartan heritage: spend 5 cultural every 10s: restore 7 cultural life and deal 4 military damage.",
     "civilization_id": "crimson_laurels",
     "abilities": [
       {
@@ -283,7 +283,7 @@
   },
   {
     "id": "modern.crimson_laurels.broadcast_brigade",
-    "name": "Broadcast Brigade",
+    "name": "Laconic Tradition",
     "rarity": "uncommon",
     "era": 3,
     "category": "technology",
@@ -299,7 +299,7 @@
       "art",
       "offensive"
     ],
-    "description": "Spend 5 military every 10s: deal 9 military damage and gain 3 cultural resources.",
+    "description": "Spartan heritage: spend 5 military every 10s: deal 9 military damage and gain 3 cultural resources.",
     "civilization_id": "crimson_laurels",
     "abilities": [
       {
@@ -330,7 +330,7 @@
   },
   {
     "id": "modern.crimson_laurels.heritage_fund",
-    "name": "Heritage Fund",
+    "name": "Spartan Heritage",
     "rarity": "uncommon",
     "era": 3,
     "category": "institution",
@@ -346,7 +346,7 @@
       "art",
       "defense"
     ],
-    "description": "Spend 5 cultural every 10s: restore 8 cultural life and deal 5 military damage.",
+    "description": "Spartan heritage: spend 5 cultural every 10s: restore 8 cultural life and deal 5 military damage.",
     "civilization_id": "crimson_laurels",
     "abilities": [
       {
@@ -377,7 +377,7 @@
   },
   {
     "id": "classical.iron_ledger.foundry_militia",
-    "name": "Foundry Militia",
+    "name": "Roman Legionnaires",
     "rarity": "uncommon",
     "era": 0,
     "category": "technology",
@@ -393,7 +393,7 @@
       "offensive",
       "trade"
     ],
-    "description": "Spend 4 military every 8s: deal 6 military damage and gain 2 economic resources.",
+    "description": "Roman heritage: spend 4 military every 8s: deal 6 military damage and gain 2 economic resources.",
     "civilization_id": "iron_ledger",
     "abilities": [
       {
@@ -424,7 +424,7 @@
   },
   {
     "id": "classical.iron_ledger.quartermasters_ledger",
-    "name": "Quartermaster's Ledger",
+    "name": "Via Appia",
     "rarity": "uncommon",
     "era": 0,
     "category": "institution",
@@ -440,7 +440,7 @@
       "defense",
       "trade"
     ],
-    "description": "Spend 4 economic every 8s: restore 5 economic life and deal 3 military damage.",
+    "description": "Roman heritage: spend 4 economic every 8s: restore 5 economic life and deal 3 military damage.",
     "civilization_id": "iron_ledger",
     "abilities": [
       {
@@ -471,7 +471,7 @@
   },
   {
     "id": "medieval.iron_ledger.guild_arsenal",
-    "name": "Guild Arsenal",
+    "name": "Roman Civic Law",
     "rarity": "uncommon",
     "era": 1,
     "category": "technology",
@@ -487,7 +487,7 @@
       "offensive",
       "trade"
     ],
-    "description": "Spend 4 military every 9s: deal 7 military damage and gain 2 economic resources.",
+    "description": "Roman heritage: spend 4 military every 9s: deal 7 military damage and gain 2 economic resources.",
     "civilization_id": "iron_ledger",
     "abilities": [
       {
@@ -518,7 +518,7 @@
   },
   {
     "id": "medieval.iron_ledger.coin_for_swords",
-    "name": "Coin for Swords",
+    "name": "Imperial Aqueducts",
     "rarity": "uncommon",
     "era": 1,
     "category": "institution",
@@ -534,7 +534,7 @@
       "defense",
       "trade"
     ],
-    "description": "Spend 4 economic every 9s: restore 6 economic life and deal 4 military damage.",
+    "description": "Roman heritage: spend 4 economic every 9s: restore 6 economic life and deal 4 military damage.",
     "civilization_id": "iron_ledger",
     "abilities": [
       {
@@ -565,7 +565,7 @@
   },
   {
     "id": "renaissance.iron_ledger.cannon_foundries",
-    "name": "Cannon Foundries",
+    "name": "Roman Renaissance Humanists",
     "rarity": "uncommon",
     "era": 2,
     "category": "technology",
@@ -581,7 +581,7 @@
       "offensive",
       "trade"
     ],
-    "description": "Spend 5 military every 10s: deal 8 military damage and gain 3 economic resources.",
+    "description": "Roman heritage: spend 5 military every 10s: deal 8 military damage and gain 3 economic resources.",
     "civilization_id": "iron_ledger",
     "abilities": [
       {
@@ -612,7 +612,7 @@
   },
   {
     "id": "renaissance.iron_ledger.war_bonds",
-    "name": "War Bonds",
+    "name": "Roman Treasury",
     "rarity": "uncommon",
     "era": 2,
     "category": "institution",
@@ -628,7 +628,7 @@
       "defense",
       "trade"
     ],
-    "description": "Spend 5 economic every 10s: restore 7 economic life and deal 4 military damage.",
+    "description": "Roman heritage: spend 5 economic every 10s: restore 7 economic life and deal 4 military damage.",
     "civilization_id": "iron_ledger",
     "abilities": [
       {
@@ -659,7 +659,7 @@
   },
   {
     "id": "modern.iron_ledger.industrial_command",
-    "name": "Industrial Command",
+    "name": "Roman Legal Legacy",
     "rarity": "uncommon",
     "era": 3,
     "category": "technology",
@@ -675,7 +675,7 @@
       "offensive",
       "trade"
     ],
-    "description": "Spend 5 military every 10s: deal 9 military damage and gain 3 economic resources.",
+    "description": "Roman heritage: spend 5 military every 10s: deal 9 military damage and gain 3 economic resources.",
     "civilization_id": "iron_ledger",
     "abilities": [
       {
@@ -706,7 +706,7 @@
   },
   {
     "id": "modern.iron_ledger.defense_contractors",
-    "name": "Defense Contractors",
+    "name": "Roman Industry",
     "rarity": "uncommon",
     "era": 3,
     "category": "institution",
@@ -722,7 +722,7 @@
       "defense",
       "trade"
     ],
-    "description": "Spend 5 economic every 10s: restore 8 economic life and deal 5 military damage.",
+    "description": "Roman heritage: spend 5 economic every 10s: restore 8 economic life and deal 5 military damage.",
     "civilization_id": "iron_ledger",
     "abilities": [
       {
@@ -753,7 +753,7 @@
   },
   {
     "id": "classical.shield_compact.mutual_oath_guard",
-    "name": "Mutual Oath Guard",
+    "name": "Persian Immortals",
     "rarity": "uncommon",
     "era": 0,
     "category": "technology",
@@ -769,7 +769,7 @@
       "diplomacy",
       "offensive"
     ],
-    "description": "Spend 4 military every 8s: deal 6 military damage and gain 2 diplomatic resources.",
+    "description": "Persian heritage: spend 4 military every 8s: deal 6 military damage and gain 2 diplomatic resources.",
     "civilization_id": "shield_compact",
     "abilities": [
       {
@@ -800,7 +800,7 @@
   },
   {
     "id": "classical.shield_compact.envoys_shield",
-    "name": "Envoy's Shield",
+    "name": "The Royal Road",
     "rarity": "uncommon",
     "era": 0,
     "category": "institution",
@@ -816,7 +816,7 @@
       "defense",
       "diplomacy"
     ],
-    "description": "Spend 4 diplomatic every 8s: restore 5 diplomatic life and deal 3 military damage.",
+    "description": "Persian heritage: spend 4 diplomatic every 8s: restore 5 diplomatic life and deal 3 military damage.",
     "civilization_id": "shield_compact",
     "abilities": [
       {
@@ -847,7 +847,7 @@
   },
   {
     "id": "medieval.shield_compact.marcher_alliance",
-    "name": "Marcher Alliance",
+    "name": "Satrapal Cavalry",
     "rarity": "uncommon",
     "era": 1,
     "category": "technology",
@@ -863,7 +863,7 @@
       "diplomacy",
       "offensive"
     ],
-    "description": "Spend 4 military every 9s: deal 7 military damage and gain 2 diplomatic resources.",
+    "description": "Persian heritage: spend 4 military every 9s: deal 7 military damage and gain 2 diplomatic resources.",
     "civilization_id": "shield_compact",
     "abilities": [
       {
@@ -894,7 +894,7 @@
   },
   {
     "id": "medieval.shield_compact.treaty_wardens",
-    "name": "Treaty Wardens",
+    "name": "King’s Peace Envoys",
     "rarity": "uncommon",
     "era": 1,
     "category": "institution",
@@ -910,7 +910,7 @@
       "defense",
       "diplomacy"
     ],
-    "description": "Spend 4 diplomatic every 9s: restore 6 diplomatic life and deal 4 military damage.",
+    "description": "Persian heritage: spend 4 diplomatic every 9s: restore 6 diplomatic life and deal 4 military damage.",
     "civilization_id": "shield_compact",
     "abilities": [
       {
@@ -941,7 +941,7 @@
   },
   {
     "id": "renaissance.shield_compact.standing_coalition",
-    "name": "Standing Coalition",
+    "name": "Safavid Qizilbash",
     "rarity": "uncommon",
     "era": 2,
     "category": "technology",
@@ -957,7 +957,7 @@
       "diplomacy",
       "offensive"
     ],
-    "description": "Spend 5 military every 10s: deal 8 military damage and gain 3 diplomatic resources.",
+    "description": "Persian heritage: spend 5 military every 10s: deal 8 military damage and gain 3 diplomatic resources.",
     "civilization_id": "shield_compact",
     "abilities": [
       {
@@ -988,7 +988,7 @@
   },
   {
     "id": "renaissance.shield_compact.embassy_network",
-    "name": "Embassy Network",
+    "name": "Shah’s Ambassadors",
     "rarity": "uncommon",
     "era": 2,
     "category": "institution",
@@ -1004,7 +1004,7 @@
       "defense",
       "diplomacy"
     ],
-    "description": "Spend 5 diplomatic every 10s: restore 7 diplomatic life and deal 4 military damage.",
+    "description": "Persian heritage: spend 5 diplomatic every 10s: restore 7 diplomatic life and deal 4 military damage.",
     "civilization_id": "shield_compact",
     "abilities": [
       {
@@ -1035,7 +1035,7 @@
   },
   {
     "id": "modern.shield_compact.collective_security",
-    "name": "Collective Security",
+    "name": "Persian Constitutionalists",
     "rarity": "uncommon",
     "era": 3,
     "category": "technology",
@@ -1051,7 +1051,7 @@
       "diplomacy",
       "offensive"
     ],
-    "description": "Spend 5 military every 10s: deal 9 military damage and gain 3 diplomatic resources.",
+    "description": "Persian heritage: spend 5 military every 10s: deal 9 military damage and gain 3 diplomatic resources.",
     "civilization_id": "shield_compact",
     "abilities": [
       {
@@ -1082,7 +1082,7 @@
   },
   {
     "id": "modern.shield_compact.crisis_hotline",
-    "name": "Crisis Hotline",
+    "name": "Persian Gulf Protocol",
     "rarity": "uncommon",
     "era": 3,
     "category": "institution",
@@ -1098,7 +1098,7 @@
       "defense",
       "diplomacy"
     ],
-    "description": "Spend 5 diplomatic every 10s: restore 8 diplomatic life and deal 5 military damage.",
+    "description": "Persian heritage: spend 5 diplomatic every 10s: restore 8 diplomatic life and deal 5 military damage.",
     "civilization_id": "shield_compact",
     "abilities": [
       {
@@ -1129,7 +1129,7 @@
   },
   {
     "id": "classical.golden_lyceum.scholar_merchants",
-    "name": "Scholar-Merchants",
+    "name": "Song Porcelain Kilns",
     "rarity": "uncommon",
     "era": 0,
     "category": "technology",
@@ -1145,7 +1145,7 @@
       "offensive",
       "trade"
     ],
-    "description": "Spend 4 cultural every 8s: deal 6 cultural damage and gain 2 economic resources.",
+    "description": "Song heritage: spend 4 cultural every 8s: deal 6 cultural damage and gain 2 economic resources.",
     "civilization_id": "golden_lyceum",
     "abilities": [
       {
@@ -1176,7 +1176,7 @@
   },
   {
     "id": "classical.golden_lyceum.patrons_endowment",
-    "name": "Patron's Endowment",
+    "name": "Movable Type Printing",
     "rarity": "uncommon",
     "era": 0,
     "category": "institution",
@@ -1192,7 +1192,7 @@
       "defense",
       "trade"
     ],
-    "description": "Spend 4 economic every 8s: restore 5 economic life and deal 3 cultural damage.",
+    "description": "Song heritage: spend 4 economic every 8s: restore 5 economic life and deal 3 cultural damage.",
     "civilization_id": "golden_lyceum",
     "abilities": [
       {
@@ -1223,7 +1223,7 @@
   },
   {
     "id": "medieval.golden_lyceum.lyceum_of_scrolls",
-    "name": "Lyceum of Scrolls",
+    "name": "Grand Canal Grain Fleet",
     "rarity": "uncommon",
     "era": 1,
     "category": "technology",
@@ -1239,7 +1239,7 @@
       "offensive",
       "trade"
     ],
-    "description": "Spend 4 cultural every 9s: deal 7 cultural damage and gain 2 economic resources.",
+    "description": "Song heritage: spend 4 cultural every 9s: deal 7 cultural damage and gain 2 economic resources.",
     "civilization_id": "golden_lyceum",
     "abilities": [
       {
@@ -1270,7 +1270,7 @@
   },
   {
     "id": "medieval.golden_lyceum.silk_road_academies",
-    "name": "Silk Road Academies",
+    "name": "Scholar-Official Academy",
     "rarity": "uncommon",
     "era": 1,
     "category": "institution",
@@ -1286,7 +1286,7 @@
       "defense",
       "trade"
     ],
-    "description": "Spend 4 economic every 9s: restore 6 economic life and deal 4 cultural damage.",
+    "description": "Song heritage: spend 4 economic every 9s: restore 6 economic life and deal 4 cultural damage.",
     "civilization_id": "golden_lyceum",
     "abilities": [
       {
@@ -1317,7 +1317,7 @@
   },
   {
     "id": "renaissance.golden_lyceum.printing_syndicate",
-    "name": "Printing Syndicate",
+    "name": "Shen Kuo’s Compendium",
     "rarity": "uncommon",
     "era": 2,
     "category": "technology",
@@ -1333,7 +1333,7 @@
       "offensive",
       "trade"
     ],
-    "description": "Spend 5 cultural every 10s: deal 8 cultural damage and gain 3 economic resources.",
+    "description": "Song heritage: spend 5 cultural every 10s: deal 8 cultural damage and gain 3 economic resources.",
     "civilization_id": "golden_lyceum",
     "abilities": [
       {
@@ -1364,7 +1364,7 @@
   },
   {
     "id": "renaissance.golden_lyceum.bankers_salon",
-    "name": "Bankers' Salon",
+    "name": "Jiaozi Paper Notes",
     "rarity": "uncommon",
     "era": 2,
     "category": "institution",
@@ -1380,7 +1380,7 @@
       "defense",
       "trade"
     ],
-    "description": "Spend 5 economic every 10s: restore 7 economic life and deal 4 cultural damage.",
+    "description": "Song heritage: spend 5 economic every 10s: restore 7 economic life and deal 4 cultural damage.",
     "civilization_id": "golden_lyceum",
     "abilities": [
       {
@@ -1411,7 +1411,7 @@
   },
   {
     "id": "modern.golden_lyceum.innovation_district",
-    "name": "Innovation District",
+    "name": "Song Legacy Workshops",
     "rarity": "uncommon",
     "era": 3,
     "category": "technology",
@@ -1427,7 +1427,7 @@
       "offensive",
       "trade"
     ],
-    "description": "Spend 5 cultural every 10s: deal 9 cultural damage and gain 3 economic resources.",
+    "description": "Song heritage: spend 5 cultural every 10s: deal 9 cultural damage and gain 3 economic resources.",
     "civilization_id": "golden_lyceum",
     "abilities": [
       {
@@ -1458,7 +1458,7 @@
   },
   {
     "id": "modern.golden_lyceum.cultural_exports",
-    "name": "Cultural Exports",
+    "name": "Celadon Trade Guild",
     "rarity": "uncommon",
     "era": 3,
     "category": "institution",
@@ -1474,7 +1474,7 @@
       "defense",
       "trade"
     ],
-    "description": "Spend 5 economic every 10s: restore 8 economic life and deal 5 cultural damage.",
+    "description": "Song heritage: spend 5 economic every 10s: restore 8 economic life and deal 5 cultural damage.",
     "civilization_id": "golden_lyceum",
     "abilities": [
       {
@@ -1505,7 +1505,7 @@
   },
   {
     "id": "classical.lantern_concord.temple_of_truces",
-    "name": "Temple of Truces",
+    "name": "Eastern Roman Senate",
     "rarity": "uncommon",
     "era": 0,
     "category": "technology",
@@ -1521,7 +1521,7 @@
       "diplomacy",
       "offensive"
     ],
-    "description": "Spend 4 cultural every 8s: deal 6 cultural damage and gain 2 diplomatic resources.",
+    "description": "Byzantine heritage: spend 4 cultural every 8s: deal 6 cultural damage and gain 2 diplomatic resources.",
     "civilization_id": "lantern_concord",
     "abilities": [
       {
@@ -1552,7 +1552,7 @@
   },
   {
     "id": "classical.lantern_concord.festival_envoys",
-    "name": "Festival Envoys",
+    "name": "Hagia Sophia",
     "rarity": "uncommon",
     "era": 0,
     "category": "institution",
@@ -1568,7 +1568,7 @@
       "defense",
       "diplomacy"
     ],
-    "description": "Spend 4 diplomatic every 8s: restore 5 diplomatic life and deal 3 cultural damage.",
+    "description": "Byzantine heritage: spend 4 diplomatic every 8s: restore 5 diplomatic life and deal 3 cultural damage.",
     "civilization_id": "lantern_concord",
     "abilities": [
       {
@@ -1599,7 +1599,7 @@
   },
   {
     "id": "medieval.lantern_concord.pilgrim_compact",
-    "name": "Pilgrim Compact",
+    "name": "Theodosian Walls",
     "rarity": "uncommon",
     "era": 1,
     "category": "technology",
@@ -1615,7 +1615,7 @@
       "diplomacy",
       "offensive"
     ],
-    "description": "Spend 4 cultural every 9s: deal 7 cultural damage and gain 2 diplomatic resources.",
+    "description": "Byzantine heritage: spend 4 cultural every 9s: deal 7 cultural damage and gain 2 diplomatic resources.",
     "civilization_id": "lantern_concord",
     "abilities": [
       {
@@ -1646,7 +1646,7 @@
   },
   {
     "id": "medieval.lantern_concord.monastic_diplomats",
-    "name": "Monastic Diplomats",
+    "name": "Greek Fire",
     "rarity": "uncommon",
     "era": 1,
     "category": "institution",
@@ -1662,7 +1662,7 @@
       "defense",
       "diplomacy"
     ],
-    "description": "Spend 4 diplomatic every 9s: restore 6 diplomatic life and deal 4 cultural damage.",
+    "description": "Byzantine heritage: spend 4 diplomatic every 9s: restore 6 diplomatic life and deal 4 cultural damage.",
     "civilization_id": "lantern_concord",
     "abilities": [
       {
@@ -1693,7 +1693,7 @@
   },
   {
     "id": "renaissance.lantern_concord.public_salon",
-    "name": "Public Salon",
+    "name": "Byzantine Scholar Diaspora",
     "rarity": "uncommon",
     "era": 2,
     "category": "technology",
@@ -1709,7 +1709,7 @@
       "diplomacy",
       "offensive"
     ],
-    "description": "Spend 5 cultural every 10s: deal 8 cultural damage and gain 3 diplomatic resources.",
+    "description": "Byzantine heritage: spend 5 cultural every 10s: deal 8 cultural damage and gain 3 diplomatic resources.",
     "civilization_id": "lantern_concord",
     "abilities": [
       {
@@ -1740,7 +1740,7 @@
   },
   {
     "id": "renaissance.lantern_concord.treaty_of_tolerance",
-    "name": "Treaty of Tolerance",
+    "name": "Imperial Marriage Alliance",
     "rarity": "uncommon",
     "era": 2,
     "category": "institution",
@@ -1756,7 +1756,7 @@
       "defense",
       "diplomacy"
     ],
-    "description": "Spend 5 diplomatic every 10s: restore 7 diplomatic life and deal 4 cultural damage.",
+    "description": "Byzantine heritage: spend 5 diplomatic every 10s: restore 7 diplomatic life and deal 4 cultural damage.",
     "civilization_id": "lantern_concord",
     "abilities": [
       {
@@ -1787,7 +1787,7 @@
   },
   {
     "id": "modern.lantern_concord.cultural_forum",
-    "name": "Cultural Forum",
+    "name": "Byzantine Legal Legacy",
     "rarity": "uncommon",
     "era": 3,
     "category": "technology",
@@ -1803,7 +1803,7 @@
       "diplomacy",
       "offensive"
     ],
-    "description": "Spend 5 cultural every 10s: deal 9 cultural damage and gain 3 diplomatic resources.",
+    "description": "Byzantine heritage: spend 5 cultural every 10s: deal 9 cultural damage and gain 3 diplomatic resources.",
     "civilization_id": "lantern_concord",
     "abilities": [
       {
@@ -1834,7 +1834,7 @@
   },
   {
     "id": "modern.lantern_concord.global_heritage",
-    "name": "Global Heritage",
+    "name": "Constantinople Accord",
     "rarity": "uncommon",
     "era": 3,
     "category": "institution",
@@ -1850,7 +1850,7 @@
       "defense",
       "diplomacy"
     ],
-    "description": "Spend 5 diplomatic every 10s: restore 8 diplomatic life and deal 5 cultural damage.",
+    "description": "Byzantine heritage: spend 5 diplomatic every 10s: restore 8 diplomatic life and deal 5 cultural damage.",
     "civilization_id": "lantern_concord",
     "abilities": [
       {
@@ -1881,7 +1881,7 @@
   },
   {
     "id": "classical.harbor_exchange.harbor_league",
-    "name": "Harbor League",
+    "name": "Carthaginian Merchant Fleet",
     "rarity": "uncommon",
     "era": 0,
     "category": "technology",
@@ -1897,7 +1897,7 @@
       "offensive",
       "trade"
     ],
-    "description": "Spend 4 economic every 8s: deal 6 economic damage and gain 2 diplomatic resources.",
+    "description": "Carthaginian heritage: spend 4 economic every 8s: deal 6 economic damage and gain 2 diplomatic resources.",
     "civilization_id": "harbor_exchange",
     "abilities": [
       {
@@ -1928,7 +1928,7 @@
   },
   {
     "id": "classical.harbor_exchange.tollkeepers_accord",
-    "name": "Tollkeepers' Accord",
+    "name": "Punic Harbor Treaty",
     "rarity": "uncommon",
     "era": 0,
     "category": "institution",
@@ -1944,7 +1944,7 @@
       "diplomacy",
       "trade"
     ],
-    "description": "Spend 4 diplomatic every 8s: restore 5 diplomatic life and deal 3 economic damage.",
+    "description": "Carthaginian heritage: spend 4 diplomatic every 8s: restore 5 diplomatic life and deal 3 economic damage.",
     "civilization_id": "harbor_exchange",
     "abilities": [
       {
@@ -1975,7 +1975,7 @@
   },
   {
     "id": "medieval.harbor_exchange.merchant_convoys",
-    "name": "Merchant Convoys",
+    "name": "Punic Port Customs",
     "rarity": "uncommon",
     "era": 1,
     "category": "technology",
@@ -1991,7 +1991,7 @@
       "offensive",
       "trade"
     ],
-    "description": "Spend 4 economic every 9s: deal 7 economic damage and gain 2 diplomatic resources.",
+    "description": "Carthaginian heritage: spend 4 economic every 9s: deal 7 economic damage and gain 2 diplomatic resources.",
     "civilization_id": "harbor_exchange",
     "abilities": [
       {
@@ -2022,7 +2022,7 @@
   },
   {
     "id": "medieval.harbor_exchange.customs_charter",
-    "name": "Customs Charter",
+    "name": "Carthaginian Suffetes",
     "rarity": "uncommon",
     "era": 1,
     "category": "institution",
@@ -2038,7 +2038,7 @@
       "diplomacy",
       "trade"
     ],
-    "description": "Spend 4 diplomatic every 9s: restore 6 diplomatic life and deal 4 economic damage.",
+    "description": "Carthaginian heritage: spend 4 diplomatic every 9s: restore 6 diplomatic life and deal 4 economic damage.",
     "civilization_id": "harbor_exchange",
     "abilities": [
       {
@@ -2069,7 +2069,7 @@
   },
   {
     "id": "renaissance.harbor_exchange.joint_stock_port",
-    "name": "Joint-Stock Port",
+    "name": "Phoenician Trade Revival",
     "rarity": "uncommon",
     "era": 2,
     "category": "technology",
@@ -2085,7 +2085,7 @@
       "offensive",
       "trade"
     ],
-    "description": "Spend 5 economic every 10s: deal 8 economic damage and gain 3 diplomatic resources.",
+    "description": "Carthaginian heritage: spend 5 economic every 10s: deal 8 economic damage and gain 3 diplomatic resources.",
     "civilization_id": "harbor_exchange",
     "abilities": [
       {
@@ -2116,7 +2116,7 @@
   },
   {
     "id": "renaissance.harbor_exchange.maritime_congress",
-    "name": "Maritime Congress",
+    "name": "Carthaginian Commercial Pact",
     "rarity": "uncommon",
     "era": 2,
     "category": "institution",
@@ -2132,7 +2132,7 @@
       "diplomacy",
       "trade"
     ],
-    "description": "Spend 5 diplomatic every 10s: restore 7 diplomatic life and deal 4 economic damage.",
+    "description": "Carthaginian heritage: spend 5 diplomatic every 10s: restore 7 diplomatic life and deal 4 economic damage.",
     "civilization_id": "harbor_exchange",
     "abilities": [
       {
@@ -2163,7 +2163,7 @@
   },
   {
     "id": "modern.harbor_exchange.trade_federation",
-    "name": "Trade Federation",
+    "name": "Carthaginian Maritime Bank",
     "rarity": "uncommon",
     "era": 3,
     "category": "technology",
@@ -2179,7 +2179,7 @@
       "offensive",
       "trade"
     ],
-    "description": "Spend 5 economic every 10s: deal 9 economic damage and gain 3 diplomatic resources.",
+    "description": "Carthaginian heritage: spend 5 economic every 10s: deal 9 economic damage and gain 3 diplomatic resources.",
     "civilization_id": "harbor_exchange",
     "abilities": [
       {
@@ -2210,7 +2210,7 @@
   },
   {
     "id": "modern.harbor_exchange.financial_protocols",
-    "name": "Financial Protocols",
+    "name": "Punic Treaty Network",
     "rarity": "uncommon",
     "era": 3,
     "category": "institution",
@@ -2226,7 +2226,7 @@
       "diplomacy",
       "trade"
     ],
-    "description": "Spend 5 diplomatic every 10s: restore 8 diplomatic life and deal 5 economic damage.",
+    "description": "Carthaginian heritage: spend 5 diplomatic every 10s: restore 8 diplomatic life and deal 5 economic damage.",
     "civilization_id": "harbor_exchange",
     "abilities": [
       {

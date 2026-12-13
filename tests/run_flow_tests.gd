@@ -28,7 +28,7 @@ static func run(catalog: ContentCatalog) -> Array[String]:
 	var controller := RunController.new(catalog, save_path, ghosts_path)
 	controller.new_run(9223372036854775000, "", "iron_ledger")
 	_check(controller.state.civilization.civilization_id == controller.state.run_id and not controller.state.civilization.name.is_empty(), "Civilization has persistent identity and display name.", failures)
-	_check(controller.state.civilization.profile_id == "iron_ledger" and controller.state.civilization.name == "Iron Ledger", "New run retains the selected civilization profile.", failures)
+	_check(controller.state.civilization.profile_id == "iron_ledger" and controller.state.civilization.name == "Rome", "New run retains the selected civilization profile.", failures)
 	_check(controller.state.civilization.government_id == str(controller.state.civilization.government.id) and controller.state.civilization.to_dict().government_id == controller.state.civilization.government_id, "Civilization government ID stays synchronized and is serialized explicitly.", failures)
 	_check(controller.state != null and controller.state.phase == "event", "New run starts in the event phase.", failures)
 	_check(controller.state.civilization.owned_cards.size() == 8, "Balanced starter contains eight instances.", failures)
