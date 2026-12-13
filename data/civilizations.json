@@ -1,9 +1,12 @@
 [
   {
     "id": "crimson_laurels",
-    "name": "Crimson Laurels",
-    "description": "A martial society that turns public ceremony and shared achievement into resolve.",
-    "specialties": ["military", "cultural"],
+    "name": "Sparta",
+    "description": "The Spartan polis joined disciplined hoplite warfare with a distinctive civic and athletic culture.",
+    "specialties": [
+      "military",
+      "cultural"
+    ],
     "exclusive_card_ids": [
       "classical.crimson_laurels.war_song_cohort",
       "classical.crimson_laurels.ceremonial_arena",
@@ -17,9 +20,12 @@
   },
   {
     "id": "iron_ledger",
-    "name": "Iron Ledger",
-    "description": "A disciplined power that binds its workshops, treasury, and armies together.",
-    "specialties": ["military", "economic"],
+    "name": "Rome",
+    "description": "Roman power combined disciplined armies with roads, law, engineering, and an extensive commercial network.",
+    "specialties": [
+      "military",
+      "economic"
+    ],
     "exclusive_card_ids": [
       "classical.iron_ledger.foundry_militia",
       "classical.iron_ledger.quartermasters_ledger",
@@ -33,9 +39,12 @@
   },
   {
     "id": "shield_compact",
-    "name": "Shield Compact",
-    "description": "A coalition that protects its members through common defense and practiced diplomacy.",
-    "specialties": ["military", "diplomatic"],
+    "name": "Persia",
+    "description": "From the Achaemenid Royal Road to later Persian empires, Persia combined military power with diplomacy and skilled administration.",
+    "specialties": [
+      "military",
+      "diplomatic"
+    ],
     "exclusive_card_ids": [
       "classical.shield_compact.mutual_oath_guard",
       "classical.shield_compact.envoys_shield",
@@ -49,9 +58,12 @@
   },
   {
     "id": "golden_lyceum",
-    "name": "Golden Lyceum",
-    "description": "A thriving league of scholars and traders, enriched by ideas moving as freely as goods.",
-    "specialties": ["cultural", "economic"],
+    "name": "Song Dynasty China",
+    "description": "Song China was renowned for scholarship, technological invention, urban life, and a sophisticated economy.",
+    "specialties": [
+      "cultural",
+      "economic"
+    ],
     "exclusive_card_ids": [
       "classical.golden_lyceum.scholar_merchants",
       "classical.golden_lyceum.patrons_endowment",
@@ -65,9 +77,12 @@
   },
   {
     "id": "lantern_concord",
-    "name": "Lantern Concord",
-    "description": "A community of traditions that builds trust through learning, ritual, and patient negotiation.",
-    "specialties": ["cultural", "diplomatic"],
+    "name": "Byzantine Empire",
+    "description": "The Byzantine Empire sustained Roman institutions and Orthodox learning while navigating diplomacy among neighboring powers.",
+    "specialties": [
+      "cultural",
+      "diplomatic"
+    ],
     "exclusive_card_ids": [
       "classical.lantern_concord.temple_of_truces",
       "classical.lantern_concord.festival_envoys",
@@ -81,9 +96,12 @@
   },
   {
     "id": "harbor_exchange",
-    "name": "Harbor Exchange",
-    "description": "A mercantile network whose prosperity rests on fair agreements and open sea lanes.",
-    "specialties": ["economic", "diplomatic"],
+    "name": "Phoenician Carthage",
+    "description": "Phoenician and Carthaginian city-states built maritime wealth through trade, skilled navigation, and negotiated alliances.",
+    "specialties": [
+      "economic",
+      "diplomatic"
+    ],
     "exclusive_card_ids": [
       "classical.harbor_exchange.harbor_league",
       "classical.harbor_exchange.tollkeepers_accord",

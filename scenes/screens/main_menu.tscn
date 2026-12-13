@@ -59,12 +59,22 @@ max_length = 40
 layout_mode = 2
 text = "Draft seed"
 
-[node name="Seed" type="LineEdit" parent="Center/Column"]
+[node name="SeedRow" type="HBoxContainer" parent="Center/Column"]
+layout_mode = 2
+
+[node name="Seed" type="LineEdit" parent="Center/Column/SeedRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-text = "12345"
+size_flags_horizontal = 3
 placeholder_text = "Whole-number seed"
+
+[node name="RegenerateSeed" type="Button" parent="Center/Column/SeedRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+text = "Regenerate seed"
 
 [node name="Error" type="Label" parent="Center/Column"]
 unique_name_in_owner = true

@@ -22,11 +22,46 @@ static func run(catalog: ContentCatalog) -> Array[String]:
 		for index in range(1, civilization_picker.get_item_count()):
 			if str(civilization_picker.get_item_metadata(index)).is_empty():
 				failures.append("Each civilization option must carry its profile ID.")
+		if civilization_picker.get_item_text(1) != "Sparta — Military + Cultural":
+			failures.append("New-run menu must present the historical civilization and its specialties.")
 	main.set("controller", controller)
 	main.call("refresh")
 	if _find_button(main, "Confirm choice") == null:
 		failures.append("Main scene must route the event phase to the draft screen.")
 	main.free()
+
+	var menu: Control = _open("main_menu", controller, refresh, tree)
+	var seed: LineEdit = menu.get_node("%Seed")
+	var regenerate := _find_button(menu, "Regenerate seed")
+	if not seed.text.is_valid_int():
+		failures.append("New-game menu must generate a valid integer seed.")
+	if regenerate == null:
+		failures.append("New-game menu must offer seed regeneration.")
+	else:
+		var previous_seed := seed.text
+		regenerate.pressed.emit()
+		if not seed.text.is_valid_int() or seed.text == previous_seed:
+			failures.append("Regenerating must produce a different valid integer seed.")
+		seed.text = "invalid"
+		menu.call("_on_begin")
+		if not menu.get_node("%Error").visible:
+			failures.append("Invalid manually entered seeds must still be rejected.")
+		regenerate.pressed.emit()
+		if not seed.text.is_valid_int() or menu.get_node("%Error").visible:
+			failures.append("Regenerating must replace an invalid seed and clear its error.")
+	var submitted := {"seed": null}
+	menu.connect("new_run_requested", func(value: int, _name: String, _profile: String) -> void: submitted.seed = value)
+	var menu_civilization: OptionButton = menu.get_node("%Civilization")
+	menu_civilization.select(1)
+	var generated_seed := seed.text.to_int()
+	menu.call("_on_begin")
+	if submitted.seed != generated_seed:
+		failures.append("Starting a game must use the generated seed.")
+	seed.text = "-123456789"
+	menu.call("_on_begin")
+	if submitted.seed != -123456789:
+		failures.append("Starting a game must preserve a manually entered seed.")
+	menu.free()
 
 	var draft: Control = _open("draft", controller, refresh, tree)
 	var confirm := _find_button(draft, "Confirm choice")
